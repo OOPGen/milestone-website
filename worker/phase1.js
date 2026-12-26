@@ -163,7 +163,7 @@ function buildEmail(d, meta) {
   const html =
     `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:640px">` +
     `<h2 style="color:#4a148c;margin:0 0 4px">${esc(subject)}</h2>` +
-    `<p style="color:#6e6376;margin:0 0 18px;font-size:14px">Sent from the Milestone Junior Level Up Academy website.</p>` +
+    `<p style="color:#6e6376;margin:0 0 18px;font-size:14px">Sent from the Milestone Junior Academy website.</p>` +
     `<table style="border-collapse:collapse;width:100%;font-size:14px">` +
     rows
       .map(

@@ -1,0 +1,87 @@
+{
+  "pupils-tracksuits": {
+    "width": 1280,
+    "height": 868,
+    "widths": [
+      480,
+      800,
+      1080,
+      1280
+    ]
+  },
+  "pupil-blazer": {
+    "width": 720,
+    "height": 900,
+    "widths": [
+      480,
+      720
+    ]
+  },
+  "friends": {
+    "width": 400,
+    "height": 533,
+    "widths": [
+      400
+    ]
+  },
+  "playground": {
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      480,
+      720
+    ]
+  },
+  "pupils-blazers": {
+    "width": 1080,
+    "height": 810,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "pupils-jerseys": {
+    "width": 1080,
+    "height": 810,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "pupils-jerseys-2": {
+    "width": 1080,
+    "height": 810,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "pupils-jackets": {
+    "width": 1080,
+    "height": 810,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "team-navy": {
+    "width": 720,
+    "height": 1280,
+    "widths": [
+      480,
+      720
+    ]
+  },
+  "team-red": {
+    "width": 810,
+    "height": 1080,
+    "widths": [
+      480,
+      810
+    ]
+  }
+}

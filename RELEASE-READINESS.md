@@ -1,3 +1,7 @@
+> **Written before the 2026 rebuild.** The domain, email and secrets steps still apply.
+> For page structure, metadata, icons and testing, see `DEPLOYMENT.md` section 0 and
+> `CONTENT-CHECKLIST.md`.
+
 # Deployment-readiness report
 
 **Status: NOT READY TO DEPLOY.** Four blockers below. Nothing has been deployed.

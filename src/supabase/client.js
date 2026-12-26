@@ -1,8 +1,8 @@
 /* Supabase client — Phase 2 preparation only.
 
-   NOT imported by any Phase 1 file (src/main.jsx, src/legacyMarkup.js,
-   app.js, or anything under public/). Phase 1's build (vite.config.phase1.js)
-   only bundles what index.html/privacy.html/terms.html actually import, and
+   NOT imported by any public website file (src/site, src/content, or
+   anything under public/). Phase 1's build (vite.config.phase1.js)
+   only bundles what index.html actually imports, and
    none of them reference this module — so it is entirely absent from the
    currently deployed Phase 1 build regardless of whether this file exists in
    the repo. Do not import this from any Phase 1 entry point until the

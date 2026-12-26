@@ -1,0 +1,51 @@
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 104px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--charcoal); font: 400 1.0625rem/1.65 var(--sans); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; letter-spacing: -.018em; text-wrap: balance; }
+h1 { font-size: var(--h1); line-height: 1.04; letter-spacing: -.028em; }
+h2 { font-size: var(--h2); color: var(--deep); }
+h3 { font-size: var(--h3); line-height: 1.22; letter-spacing: -.01em; }
+p { text-wrap: pretty; }
+img { display: block; width: 100%; height: auto; background: var(--light); }
+a { color: var(--purple); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+address { font-style: normal; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+main:focus { outline: none; }
+::selection { background: var(--lilac); color: var(--charcoal); }
+[hidden] { display: none !important; }
+
+.wrap { padding-inline: var(--edge); }
+.sr, .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 50; padding: 12px 20px; background: var(--white); border: 2px solid var(--purple); }
+.skip:focus { top: 12px; }
+
+/* Dark surfaces */
+.footer, .menu, .life, .hero-slab, .step-purple, .step-knit, .facing-mission, .adm-open, .lightbox { color: var(--white); }
+:is(.footer, .menu, .life, .hero-slab, .step-purple, .step-knit, .facing-mission, .adm-open) :is(h1, h2, a:not(.btn)) { color: inherit; }
+:is(.footer, .menu, .life, .hero-slab, .step-purple, .step-knit, .facing-mission, .adm-open, .lightbox) :focus-visible { outline-color: var(--white); }
+
+/* Motion. Scroll reveals are CSS only: where unsupported, content just shows. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+  @keyframes rise { from { opacity: 0; translate: 0 28px; } }
+  @keyframes unveil { from { clip-path: inset(0 0 22% 0); } }
+  @supports (animation-timeline: view()) {
+    :is(.steps-head, .hopes dl > div, .life-text, .join-head, .road li, .news-grid article, .values li, .belief-text > div, .chart li[id], .method-text li, .outfits li, .gal li, .intro-text > *) {
+      animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry min(70%, 240px);
+    }
+    :is(.intro-photo, .life-big, .belief-photo, .method-photo, .step-photo) img {
+      animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 75%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

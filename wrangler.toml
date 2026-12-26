@@ -21,8 +21,8 @@ main = "worker/phase1.js"
 [assets]
 directory = "./dist/"
 binding = "ASSETS"
-not_found_handling = "single-page-application"
-html_handling = "none"
+not_found_handling = "404-page"          # dist/404.html, with a real 404 status
+html_handling = "drop-trailing-slash"     # /about serves about.html; /about.html redirects to /about
 
 # /api/* must reach the Worker, or not_found_handling would answer API
 # requests with index.html. The account-system page paths are ALSO listed

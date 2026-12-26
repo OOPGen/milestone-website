@@ -1,0 +1,37 @@
+@font-face { font-family: Literata; src: url(/fonts/literata.woff2) format('woff2'); font-weight: 400 650; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url(/fonts/dm-sans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+
+:root {
+  /* Brand */
+  --purple: #713b9c;
+  --deep: #48265f;
+  --soft: #a98bcb;
+  --light: #f0e9f6;
+  --grey: #697783;        /* uniform grey: surfaces and large elements */
+  --grey-dark: #505c67;   /* the same grey, darkened for text and white-on-grey */
+  --charcoal: #29252e;
+  --ivory: #f7f4f0;
+  --white: #fff;
+  --lilac: #d9c6ec;       /* readable accent on purple surfaces */
+  --line: #ddd5e3;
+  --error: #a3213c;
+
+  /* Type */
+  --serif: Literata, Georgia, 'Times New Roman', serif;
+  --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --h1: clamp(2.5rem, 1.55rem + 4vw, 5rem);
+  --h2: clamp(1.95rem, 1.45rem + 2.1vw, 3.25rem);
+  --h3: clamp(1.3rem, 1.2rem + .45vw, 1.6rem);
+  --lede: clamp(1.15rem, 1.07rem + .4vw, 1.4rem);
+
+  /* Space */
+  --gutter: clamp(20px, 5vw, 80px);
+  --edge: max(var(--gutter), (100vw - 1360px) / 2); /* where the content column starts */
+  --section: clamp(72px, 10vw, 152px);
+  --gap: clamp(24px, 4vw, 64px);
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Ribbed knit, as on the jersey cuffs */
+  --rib: repeating-linear-gradient(90deg, rgb(30 20 40 / .16) 0 1.5px, transparent 1.5px 5px, rgb(255 255 255 / .07) 5px 6px);
+}

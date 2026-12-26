@@ -1,5 +1,5 @@
 {
-  "name": "milestone-junior-level-up-academy",
+  "name": "milestone-junior-academy",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -11,10 +11,9 @@
     "deploy": "npm run build && wrangler deploy",
     "test:mock": "node tests/mock-email-provider.cjs",
     "test:api": "node tests/api.test.mjs",
-    "test:ui": "node tests/ui.test.mjs",
     "test:accounts": "node tests/account-system.test.mjs",
     "test:smoke:accounts": "node tests/dashboard-smoke.test.mjs",
-    "build:phase1": "vite build --config vite.config.phase1.js",
+    "build:phase1": "node scripts/build-phase1.mjs",
     "test:supabase-sql": "node tests/supabase-sql.test.mjs",
     "test:supabase-client": "node tests/supabase-client.test.mjs",
     "test:supabase-media": "node tests/manage-media-function.test.mjs",
@@ -22,7 +21,8 @@
     "test:admin-portal:live": "node tests/admin-portal.live.test.mjs",
     "dev:admin": "vite",
     "build:admin-portal": "node scripts/build-admin-portal.mjs",
-    "deploy:admin-portal": "npm run build:admin-portal && wrangler deploy --config wrangler.admin.toml"
+    "deploy:admin-portal": "npm run build:admin-portal && wrangler deploy --config wrangler.admin.toml",
+    "test:site": "node tests/site.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",

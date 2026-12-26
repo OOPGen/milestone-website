@@ -1,60 +1,56 @@
 /* ==========================================================================
-   Milestone Junior Level Up Academy — central contact configuration
+   Milestone Junior Academy: central site configuration
 
-   SINGLE SOURCE OF TRUTH for every phone number, WhatsApp link, and email
-   address shown on the public website.
+   SINGLE SOURCE OF TRUTH for the school's name, tagline and contact details.
+   Change a value here and it updates everywhere on the public website.
 
-   Edit values here only. They are interpolated into the homepage markup at
-   build time and exposed to app.js at runtime as window.SITE, so the header,
-   footer, contact section, application flow and document-request messages
-   can never drift out of sync.
-
-   STATUS OF EACH VALUE (update when the school confirms):
-   - whatsapp        CONFIRMED by the site owner as the parent-enquiry number.
-   - phonePrimary    Appears on the school's printed banner, in the school
-                     documents and in the site's structured data.
-   - phoneSecondary  NOT CONFIRMED — listed as an additional contact only.
-   - emailOffice     Appears on the school's printed materials.
-   - emailSecondary  NOT CONFIRMED — secondary/community enquiries.
+   Anything set to null is shown on the site as "To be confirmed".
    ========================================================================== */
 
-export const contact = {
-  schoolName: 'Milestone Junior Level Up Academy',
+export const site = {
+  name: 'Milestone Junior Academy',
+  shortName: 'Milestone',
 
-  // WhatsApp (digits only, international format, no + or spaces)
-  whatsappDigits: '48791753077',
-  whatsappDisplay: '+48 791 753 077',
+  // Proposed brand line. Change it here, or set to '' to remove it.
+  tagline: 'Every Child. A Brighter Milestone.',
 
-  // Voice
-  phonePrimary: '+263 773 072 639',
-  phonePrimaryHref: 'tel:+263773072639',
-  phoneSecondary: '+48 572 630 737',
-  phoneSecondaryHref: 'tel:+48572630737',
+  // Address of the live website, with no trailing slash. Used for canonical
+  // links, social previews, robots.txt and the sitemap. The final domain is not
+  // confirmed yet, so this is the Cloudflare preview address.
+  url: 'https://milestone-website.jeremichaeljunior.workers.dev',
 
-  // Email
-  emailOffice: 'milestonejnrlevelupacademy@gmail.com',
-  emailSecondary: 'jeretarisaibee@gmail.com',
-
-  /* Gates the "Email the School" action in the enquiry-form fallback panel.
-     FALSE until the school owner explicitly confirms this inbox is monitored.
-     The address appears on the school's printed materials, but "printed
-     somewhere" is not the same as "someone reads it", and a parent sent to an
-     unread inbox is worse than one fewer button. Flip to true on confirmation. */
-  emailOfficeConfirmed: false,
-
-  // Location
-  address: '1838 Raylands Park Estate, Gweru, Zimbabwe',
-  addressQuery: '1838+Raylands+Park+Estate,+Gweru,+Zimbabwe', // URL-encoded, for map links
-  hours: 'Mon–Fri · 07:00–16:30',
+  // LAUNCH SWITCH. While false, every page asks search engines not to index it.
+  // Set to true when the school approves the site for the public.
+  searchable: false,
 };
 
+export const contact = {
+  // CONFIRMED by the site owner as the parent-enquiry number.
+  whatsappDigits: '48791753077', // international format, digits only
+  whatsappDisplay: '+48 791 753 077',
+
+  // From the school's printed materials.
+  phoneDisplay: '+263 773 072 639',
+  phoneHref: 'tel:+263773072639',
+  email: 'milestonejnrlevelupacademy@gmail.com',
+
+  // The gate banner reads "1838 Raylands Heritage"; earlier website copy read
+  // "1838 Raylands Park Estate". Only the part both agree on is published.
+  address: '1838 Raylands, Gweru, Zimbabwe',
+  // Set to a Google Maps link once the school confirms the exact location. The
+  // Contact page then shows a directions button instead of the placeholder.
+  mapUrl: null,
+
+  hours: null, // e.g. 'Monday to Friday, 07:00 to 16:30'
+};
+
+// Add { label: 'Facebook', url: 'https://…' } for each official account.
+export const social = [];
+
 /**
- * Cloudflare Turnstile site key. Public by design — safe to ship to the browser.
- * The matching TURNSTILE_SECRET_KEY is a Worker secret and never appears here.
- *
- * Set VITE_TURNSTILE_SITE_KEY at build time to switch the widget on. While it
- * is empty the widget is not rendered and the Worker skips verification, so the
- * forms keep working before Turnstile is provisioned.
+ * Cloudflare Turnstile site key. Public by design. The matching
+ * TURNSTILE_SECRET_KEY is a Worker secret and never appears here.
+ * While empty, no widget is shown and the Worker skips verification.
  */
 export const turnstileSiteKey =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_TURNSTILE_SITE_KEY) || '';

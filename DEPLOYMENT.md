@@ -1,4 +1,34 @@
-# Deployment guide — Milestone Junior Level Up Academy
+# Deployment guide — Milestone Junior Academy
+
+## 0. How the public website is built (read this first)
+
+The public site was rebuilt as prerendered pages. **Where older sections below
+mention `app.js`, `legacyMarkup.js`, `_redirects`, or editing `robots.txt`,
+`sitemap.xml` or canonical links by hand, this section replaces them.**
+
+| | |
+|---|---|
+| Public website only | `npm run build:phase1` (what `wrangler.toml` expects today) |
+| Public website + account pages | `npm run build` |
+| Local development | `npm run dev` |
+| Deploy the public website | `npm run build:phase1 && npx wrangler deploy` |
+
+- `src/content/` and `src/siteConfig.js` hold all facts and shared copy.
+- `src/site/routes.jsx` lists every page. Adding a line creates the page, its
+  metadata and its sitemap entry.
+- `scripts/vite-prerender.mjs` renders each route to its own HTML file, plus
+  `404.html`, `sitemap.xml` and `robots.txt`.
+- `src/site/styles/tokens.css` holds the colours, type scale and spacing.
+- Clean addresses (`/about`) come from `html_handling = "drop-trailing-slash"`.
+  Do not add `_redirects` rules for `/admin` or `/parent`: they would loop.
+- News and events use the same field names as the Supabase `news_posts` and
+  `calendar_events` tables, so the arrays in `src/content/news.js` can later be
+  replaced by a query.
+- Tests: `npm run test:site` (setup steps are at the top of the file).
+
+Forms need `RESEND_API_KEY`, `ENQUIRY_TO` and `ENQUIRY_FROM` (section 2). Turnstile
+spam protection is optional but recommended; a hidden trap field and a rate limit
+are always on.
 
 **Status: prepared, not deployed.** Everything in this repo is ready to build
 and ship. The final `wrangler deploy` has deliberately not been run.

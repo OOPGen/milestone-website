@@ -77,15 +77,15 @@ if (superAdminLink) {
   await page.fill('#password', 'Sup3r-Admin-Passw0rd!');
   await page.fill('#confirmPassword', 'Sup3r-Admin-Passw0rd!');
   await page.locator('#acceptForm button[type=submit]').click();
-  await page.waitForURL(/admin\.html/, { timeout: 15000 }).catch(() => {});
-  ok('Accepting the bootstrap invitation lands on the dashboard', page.url().includes('admin.html'));
+  await page.waitForURL(/\/admin(\.html)?$/, { timeout: 15000 }).catch(() => {});
+  ok('Accepting the bootstrap invitation lands on the dashboard', /\/admin(\.html)?$/.test(page.url()));
 } else {
   await page.goto(`${B}/login.html`, { waitUntil: 'networkidle' });
   await page.fill('#email', 'super-admin-test@example.test');
   await page.fill('#password', 'Sup3r-Admin-Passw0rd!');
   await page.locator('#loginForm button[type=submit]').click();
-  await page.waitForURL(/admin\.html/, { timeout: 15000 }).catch(() => {});
-  ok('Signing in as Super Admin lands on the dashboard', page.url().includes('admin.html'));
+  await page.waitForURL(/\/admin(\.html)?$/, { timeout: 15000 }).catch(() => {});
+  ok('Signing in as Super Admin lands on the dashboard', /\/admin(\.html)?$/.test(page.url()));
 }
 
 await page.waitForTimeout(500);
@@ -232,8 +232,8 @@ await page2.goto(parentLink, { waitUntil: 'networkidle' });
 await page2.fill('#password', 'Parent-Smoke-Passw0rd!');
 await page2.fill('#confirmPassword', 'Parent-Smoke-Passw0rd!');
 await page2.locator('#acceptForm button[type=submit]').click();
-await page2.waitForURL(/parent\.html/, { timeout: 15000 }).catch(() => {});
-ok('Parent invitation acceptance lands on parent.html', page2.url().includes('parent.html'));
+await page2.waitForURL(/\/parent(\.html)?$/, { timeout: 15000 }).catch(() => {});
+ok('Parent invitation acceptance lands on parent.html', /\/parent(\.html)?$/.test(page2.url()));
 
 await page2.locator('[data-view="notice"]').click();
 await page2.waitForTimeout(500);
@@ -262,7 +262,7 @@ await page2.screenshot({ path: SHOT + 'parent-documents.png' });
 /* Parent cannot reach admin.html */
 await page2.goto(`${B}/admin.html`, { waitUntil: 'networkidle' });
 await page2.waitForTimeout(700);
-ok('A parent visiting admin.html is redirected to parent.html', page2.url().includes('parent.html'));
+ok('A parent visiting admin.html is redirected to parent.html', /\/parent(\.html)?$/.test(page2.url()));
 
 /* Parent profile: change name and password */
 await page2.goto(`${B}/parent.html`, { waitUntil: 'networkidle' });
@@ -292,10 +292,10 @@ const ctx3 = await browser.newContext();
 const page3 = await ctx3.newPage();
 await page3.goto(`${B}/admin.html`, { waitUntil: 'networkidle' });
 await page3.waitForTimeout(700);
-ok('An unauthenticated visitor is redirected off admin.html', page3.url().includes('login.html'));
+ok('An unauthenticated visitor is redirected off admin.html', /\/login(\.html)?$/.test(page3.url()));
 await page3.goto(`${B}/parent.html`, { waitUntil: 'networkidle' });
 await page3.waitForTimeout(700);
-ok('An unauthenticated visitor is redirected off parent.html', page3.url().includes('login.html'));
+ok('An unauthenticated visitor is redirected off parent.html', /\/login(\.html)?$/.test(page3.url()));
 
 /* ---- responsive: no horizontal scroll on the dashboard at mobile widths ---- */
 for (const w of [375, 768, 1440]) {
