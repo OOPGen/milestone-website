@@ -12,7 +12,7 @@ export const posts = [
     category: 'School news',
     title: 'A new home online for Milestone',
     summary: 'Our new website brings admissions, school life and news together in one place for families.',
-    photo: 'team-red',
+    photo: 'close-team',
     published_at: null,
     body: [
       'Welcome to the new Milestone Junior Level Up Academy website. We wanted a place where families can get to know the school, see real pictures of our pupils and find out how to reach us.',
@@ -38,7 +38,7 @@ export const posts = [
     category: 'School life',
     title: 'Grey, purple and proud: the Milestone uniform',
     summary: 'A closer look at the colours our pupils wear, from the striped jersey to the burgundy blazer.',
-    photo: 'pupils-jerseys',
+    photo: 'close-jerseys',
     published_at: null,
     body: [
       'You can spot a Milestone pupil by the stripe. Our grey jerseys carry a double line of purple at the neck and cuffs, and the same purple turns up on the knitted hats and along the sides of the tracksuit.',

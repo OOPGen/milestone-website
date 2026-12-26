@@ -3,16 +3,16 @@ import { Photo, Cuff, Arrow } from '../components/ui.jsx';
 import { activities } from '../../content/academics.js';
 
 const OUTFITS = [
-  ['pupils-tracksuits', 'The tracksuit', 'Grey with purple panels, and room to run in.', 'Pupils in grey and purple tracksuits outside the school'],
-  ['pupils-jerseys-2', 'The jersey', 'Grey knit with a double purple stripe at the neck and cuffs.', 'Pupils in grey jerseys with purple-striped collars'],
-  ['pupils-blazers', 'The blazer', 'Deep burgundy with the school badge, and a hat to match.', 'Pupils in burgundy blazers and hats'],
+  ['row-tracksuits', 'The tracksuit', 'Grey with purple panels, and room to run in.', 'Pupils in grey and purple tracksuits outside the school'],
+  ['close-jerseys', 'The jersey', 'Grey knit with a double purple stripe at the neck and cuffs.', 'Pupils in grey jerseys with purple-striped collars'],
+  ['row-blazers', 'The blazer', 'Deep burgundy with the school badge, and a hat to match.', 'Pupils in burgundy blazers and hats'],
 ];
 
 export default function StudentLife() {
   return (
     <>
       <section className="sl-open">
-        <Photo name="pupils-jerseys" priority sizes="100vw" alt="Pupils in grey school jerseys, some making peace signs, outside the school" />
+        <Photo name="row-jerseys" priority sizes="(min-width: 900px) 100vw, 160vw" alt="Pupils in grey school jerseys, some making peace signs, outside the school" />
         <div className="sl-title wrap"><h1>Student life</h1><p>Friends to sit with, games to join and somebody to tell about it when you get home.</p></div>
       </section>
       <Cuff />

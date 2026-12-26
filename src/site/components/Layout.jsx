@@ -57,6 +57,7 @@ function Footer() {
   return (
     <footer className="footer">
       <Cuff />
+      {site.tagline && <p className="wrap footer-tag">{site.tagline.split(/(?<=\.) /).map(s => <span key={s}>{s} </span>)}</p>}
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <LogoPanel />
@@ -85,7 +86,6 @@ function Footer() {
       </div>
       <div className="wrap footer-end">
         <p suppressHydrationWarning>© {new Date().getFullYear()} {site.name}</p>
-        {site.tagline && <p className="footer-tag">{site.tagline}</p>}
         <p><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p>
       </div>
     </footer>

@@ -4,8 +4,8 @@ body { margin: 0; background: var(--white); color: var(--charcoal); font: 400 1.
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; letter-spacing: -.018em; text-wrap: balance; }
-h1 { font-size: var(--h1); line-height: 1.04; letter-spacing: -.028em; }
-h2 { font-size: var(--h2); color: var(--deep); }
+h1 { font-size: var(--h1); line-height: .98; letter-spacing: -.038em; }
+h2 { font-size: var(--h2); line-height: 1.05; letter-spacing: -.028em; color: var(--deep); }
 h3 { font-size: var(--h3); line-height: 1.22; letter-spacing: -.01em; }
 p { text-wrap: pretty; }
 img { display: block; width: 100%; height: auto; background: var(--light); }
@@ -25,9 +25,9 @@ main:focus { outline: none; }
 .skip:focus { top: 12px; }
 
 /* Dark surfaces */
-.footer, .menu, .life, .hero-slab, .step-purple, .step-knit, .facing-mission, .adm-open, .lightbox { color: var(--white); }
-:is(.footer, .menu, .life, .hero-slab, .step-purple, .step-knit, .facing-mission, .adm-open) :is(h1, h2, a:not(.btn)) { color: inherit; }
-:is(.footer, .menu, .life, .hero-slab, .step-purple, .step-knit, .facing-mission, .adm-open, .lightbox) :focus-visible { outline-color: var(--white); }
+.footer, .menu, .life, .step-purple, .step-knit, .facing-mission, .adm-open, .lightbox { color: var(--white); }
+:is(.footer, .menu, .life, .step-purple, .step-knit, .facing-mission, .adm-open) :is(h1, h2, a:not(.btn)) { color: inherit; }
+:is(.footer, .menu, .life, .step-purple, .step-knit, .facing-mission, .adm-open, .lightbox) :focus-visible { outline-color: var(--white); }
 
 /* Motion. Scroll reveals are CSS only: where unsupported, content just shows. */
 @view-transition { navigation: auto; }
@@ -36,10 +36,16 @@ main:focus { outline: none; }
   @keyframes rise { from { opacity: 0; translate: 0 28px; } }
   @keyframes unveil { from { clip-path: inset(0 0 22% 0); } }
   @supports (animation-timeline: view()) {
-    :is(.steps-head, .hopes dl > div, .life-text, .join-head, .road li, .news-grid article, .values li, .belief-text > div, .chart li[id], .method-text li, .outfits li, .gal li, .intro-text > *) {
+    :is(.steps-head, .hopes dl > div, .life-text, .join-head, .road li, .news-grid article, .values li, .belief-text > div, .chart li[id], .method-text li, .outfits li, .gal li, .intro-text > *, .intro blockquote, .footer-tag) {
       animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry min(70%, 240px);
     }
-    :is(.intro-photo, .life-big, .belief-photo, .method-photo, .step-photo) img {
+    /* photographs drift gently inside their frames */
+    .intro-photo img { animation: drift linear both; animation-timeline: view(); }
+    @keyframes drift { from { scale: 1.12; } to { scale: 1; } }
+    /* the double stripe is drawn from step to step as you scroll */
+    .road:not(.road-wide)::before { transform-origin: top; animation: draw linear both; animation-timeline: view(); animation-range: entry 40% cover 60%; }
+    @keyframes draw { from { scale: 1 0; } }
+    :is(.life-big, .belief-photo, .method-photo, .step-photo) img {
       animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 75%;
     }
   }

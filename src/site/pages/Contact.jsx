@@ -18,7 +18,7 @@ export default function Contact() {
         <div className="wrap con-grid">
           <div className="con-form"><h2>Send a message</h2><p>For anything about the school. To ask about a place for your child, the <a href="/admissions#enquire">admissions enquiry form</a> is quicker.</p><EnquiryForm type="contact" /></div>
           <div className="con-place">
-            <Photo name="team-red" sizes="(min-width: 900px) 36vw, 90vw" alt="Members of staff standing at the entrance to the school" />
+            <Photo name="close-team" sizes="(min-width: 900px) 36vw, 90vw" alt="Members of staff standing at the entrance to the school" />
             <h2>Find us</h2>
             <address>{contact.address}</address>
             {contact.mapUrl

@@ -104,7 +104,7 @@
 .footer nav ul { columns: 2; }
 .footer-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 22px 26px; border-top: 1px solid rgb(255 255 255 / .18); font-size: .95rem; }
 .footer-end a { display: inline-block; padding: 6px 0; } .footer-end a + a { margin-left: 22px; }
-.footer-tag { font-family: var(--serif); font-size: 1.1rem; }
+.footer-tag { padding-top: clamp(56px, 8vw, 120px); font: 500 clamp(2.6rem, 7.1vw, 7.4rem)/.98 var(--serif); letter-spacing: -.042em; color: var(--lilac); } .footer-tag span { display: block; }
 @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.7fr 1fr 1.1fr; gap: 80px; } .footer nav ul { columns: 1; } }
 
 /* Forms */

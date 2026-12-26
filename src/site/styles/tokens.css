@@ -19,8 +19,8 @@
   /* Type */
   --serif: Literata, Georgia, 'Times New Roman', serif;
   --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --h1: clamp(2.5rem, 1.55rem + 4vw, 5rem);
-  --h2: clamp(1.95rem, 1.45rem + 2.1vw, 3.25rem);
+  --h1: clamp(2.7rem, 1.55rem + 5vw, 6.25rem);
+  --h2: clamp(2.05rem, 1.4rem + 2.8vw, 4rem);
   --h3: clamp(1.3rem, 1.2rem + .45vw, 1.6rem);
   --lede: clamp(1.15rem, 1.07rem + .4vw, 1.4rem);
 

@@ -10,7 +10,7 @@ export default function About() {
         <p className="about-lede">We are a junior school in Gweru, Zimbabwe, where young children find their feet, make their first school friends and learn that they can do more than they thought.</p>
       </section>
       <figure className="about-photo">
-        <Photo name="pupils-blazers" priority sizes="(min-width: 900px) 78vw, 100vw" alt="Eight Milestone pupils in burgundy blazers and grey jerseys at the school entrance" />
+        <Photo name="row-blazers" priority sizes="(min-width: 900px) 78vw, 100vw" alt="Eight Milestone pupils in burgundy blazers and grey jerseys at the school entrance" />
         <figcaption>Blazers, grey jerseys and some very good hats.</figcaption>
       </figure>
 

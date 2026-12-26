@@ -55,7 +55,7 @@
 /* ---- Admissions ---- */
 .adm-open { background: linear-gradient(var(--purple) 0 calc(100% - 64px), var(--white) 0); } .adm-open .wrap { display: grid; gap: 40px; padding-top: clamp(48px, 6vw, 88px); }
 .adm-title { display: grid; gap: 24px; justify-items: start; align-content: center; } .adm-title p { max-width: 36ch; font-size: var(--lede); line-height: 1.5; }
-.adm-open img { aspect-ratio: 4 / 3; object-fit: cover; }
+.adm-open img { width: min(100%, 460px); margin-inline: auto; aspect-ratio: .92; object-fit: cover; object-position: 56% 50%; border-radius: 50vw 50vw 0 0; border-bottom: 5px solid var(--purple); box-shadow: 0 6px 0 var(--white), 0 11px 0 var(--purple); margin-bottom: 11px; }
 @media (min-width: 900px) { .adm-open .wrap { grid-template-columns: 1fr 1fr; gap: 64px; } .adm-title { padding-bottom: 128px; } }
 .path { padding-block: clamp(64px, 8vw, 112px) var(--section); } .path h2 { margin-bottom: 44px; }
 @media (min-width: 900px) {

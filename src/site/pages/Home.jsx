@@ -7,6 +7,12 @@ import { steps } from '../../content/admissions.js';
 import { getPosts, getEvents } from '../../content/news.js';
 import { site, contact, waLink } from '../../siteConfig.js';
 
+const STONES = [
+  ['stone-1', 'A young pupil in a grey and purple tracksuit'],
+  ['stone-2', 'A smiling pupil in the school tracksuit'],
+  ['stone-3', 'A pupil in the school’s burgundy blazer on the climbing frame'],
+];
+
 function Stage({ stage }) {
   return (
     <>
@@ -22,35 +28,38 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-head wrap">
-          <h1>{hero.headline.map((line, i) => <span className="line" key={line}><span style={{ '--i': i }}>{line} </span></span>)}</h1>
-          {site.tagline && <p className="hero-tag">{site.tagline.split('. ').map((s, i, a) => <span key={s}>{s}{i < a.length - 1 ? '. ' : ''}</span>)}</p>}
-        </div>
-        <div className="hero-stage">
-          <div className="hero-slab">
-            <p>{hero.intro}</p>
+        <div className="wrap hero-grid">
+          <div className="hero-text">
+            <h1>{hero.headline.map((line, i) => <span className="line" key={line}><span style={{ '--i': i }}>{line} </span></span>)}</h1>
+            <p className="hero-intro">{hero.intro}</p>
             <div className="hero-actions">
-              <Button href="/admissions" kind="btn-light">Admissions</Button>
+              <Button href="/admissions">Admissions</Button>
               <Arrow href="/about">Discover our school</Arrow>
             </div>
           </div>
-          <div className="hero-photo">
-            <Photo name="pupils-tracksuits" priority sizes="(min-width: 900px) 70vw, 125vw"
-              alt="Milestone pupils in grey and purple tracksuits, smiling and waving together outside the school" />
+          {/* Three milestones, each taller than the last */}
+          <div className="stones">
+            {STONES.map(([name, alt], i) => (
+              <div className="stone" key={name} style={{ '--i': i }}><Photo name={name} priority sizes="(min-width: 900px) 20vw, 31vw" alt={alt} /></div>
+            ))}
           </div>
-          <Cuff />
         </div>
+        <Cuff />
       </section>
 
-      <section className="intro wrap" id="about">
-        <div className="intro-photo">
-          <Photo name="pupil-blazer" sizes="(min-width: 900px) 40vw, 90vw" alt="A Milestone pupil in the school’s burgundy blazer, holding on to the climbing frame in the playground" />
-        </div>
-        <div className="intro-text">
+      <section className="intro" id="about">
+        <div className="wrap intro-text">
           <h2>{intro.heading}</h2>
-          {intro.body.map(p => <p key={p}>{p}</p>)}
+          <div>
+            {intro.body.map(p => <p key={p}>{p}</p>)}
+            <Arrow href="/about">More about Milestone</Arrow>
+          </div>
+        </div>
+        <div className="intro-row">
+          <div className="intro-photo">
+            <Photo name="row-tracksuits" sizes="(min-width: 900px) 88vw, 180vw" alt="Milestone pupils in grey and purple tracksuits, smiling and waving together" />
+          </div>
           <blockquote>{intro.philosophy}</blockquote>
-          <Arrow href="/about">More about Milestone</Arrow>
         </div>
       </section>
 
@@ -65,7 +74,7 @@ export default function Home() {
         <div className="wrap steps-stairs">
           <article className="step step-knit"><Stage stage={stages[0]} /></article>
           <article className="step step-photo">
-            <Photo name="pupils-jerseys-2" sizes="(min-width: 900px) 33vw, 90vw" alt="Pupils in grey jerseys with purple-striped collars standing together" />
+            <Photo name="close-jerseys" sizes="(min-width: 900px) 33vw, 90vw" alt="Pupils in grey jerseys with purple-striped collars standing together" />
             <div><Stage stage={stages[1]} /></div>
           </article>
           <article className="step step-purple">
@@ -87,7 +96,7 @@ export default function Home() {
 
       <section className="life" id="gallery">
         <div className="life-big">
-          <Photo name="pupils-jerseys" sizes="(min-width: 900px) 62vw, 100vw" alt="Two rows of pupils in grey jerseys and purple-trimmed hats outside the school" />
+          <Photo name="row-blazers" sizes="(min-width: 900px) 62vw, 100vw" alt="Pupils in burgundy blazers, grey hats and wide-brimmed school hats, posing for the camera" />
         </div>
         <div className="life-text">
           <h2>Peace signs, playtime and plenty of friends</h2>
@@ -95,11 +104,10 @@ export default function Home() {
           <Arrow href="/student-life">See student life</Arrow>
           <Arrow href="/gallery">Open the gallery</Arrow>
         </div>
-        <div className="life-small">
-          <Photo name="friends" sizes="(min-width: 900px) 26vw, 45vw" alt="Friends in burgundy blazers posing for the camera" />
-        </div>
-        <div className="life-mid">
-          <Photo name="pupils-jackets" sizes="(min-width: 900px) 34vw, 55vw" alt="Pupils in padded jackets and tartan skirts waving at the camera" />
+        <div className="life-strip">
+          <Photo name="close-trio" sizes="(min-width: 900px) 42vw, 90vw" alt="Pupils in tracksuits smiling and making peace signs" />
+          <Photo name="close-hat" sizes="(min-width: 900px) 26vw, 45vw" alt="Two pupils in grey jerseys, one in a knitted school hat" />
+          <Photo name="close-tartan" sizes="(min-width: 900px) 34vw, 55vw" alt="Pupils in school jackets and tartan skirts, one waving at the camera" />
         </div>
       </section>
 

@@ -31,7 +31,7 @@ export default function Academics() {
       </section>
 
       <section className="method">
-        <div className="method-photo"><Photo name="pupils-jackets" sizes="(min-width: 900px) 50vw, 100vw" alt="Pupils standing together outside the school in jackets, jerseys and tartan skirts" /></div>
+        <div className="method-photo"><Photo name="row-jerseys" sizes="(min-width: 900px) 50vw, 100vw" alt="Pupils standing together outside the school in jackets, jerseys and tartan skirts" /></div>
         <div className="method-text">
           <h2>How a new idea is taught</h2>
           <ol>{approach.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>

@@ -14,7 +14,7 @@ export default function Admissions() {
             <p>Four steps, with a real person at each one. You do not need any paperwork to begin.</p>
             <Button href="#enquire" kind="btn-light">Start an enquiry</Button>
           </div>
-          <Photo name="pupils-blazers" priority sizes="(min-width: 900px) 42vw, 90vw" alt="Pupils in burgundy blazers and matching hats smiling at the camera" />
+          <Photo name="row-blazers" priority sizes="(min-width: 900px) 50vw, 110vw" alt="Pupils in burgundy blazers and matching hats smiling at the camera" />
         </div>
       </section>
 

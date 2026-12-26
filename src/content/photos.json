@@ -9,21 +9,6 @@
       1280
     ]
   },
-  "pupil-blazer": {
-    "width": 720,
-    "height": 900,
-    "widths": [
-      480,
-      720
-    ]
-  },
-  "friends": {
-    "width": 400,
-    "height": 533,
-    "widths": [
-      400
-    ]
-  },
   "playground": {
     "width": 720,
     "height": 1280,
@@ -82,6 +67,93 @@
     "widths": [
       480,
       810
+    ]
+  },
+  "stone-1": {
+    "width": 250,
+    "height": 320,
+    "widths": [
+      250
+    ]
+  },
+  "stone-2": {
+    "width": 260,
+    "height": 480,
+    "widths": [
+      260
+    ]
+  },
+  "stone-3": {
+    "width": 420,
+    "height": 820,
+    "widths": [
+      420
+    ]
+  },
+  "row-tracksuits": {
+    "width": 1180,
+    "height": 580,
+    "widths": [
+      480,
+      800,
+      1080,
+      1180
+    ]
+  },
+  "row-jerseys": {
+    "width": 1080,
+    "height": 575,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "row-blazers": {
+    "width": 920,
+    "height": 570,
+    "widths": [
+      480,
+      800,
+      920
+    ]
+  },
+  "close-jerseys": {
+    "width": 630,
+    "height": 420,
+    "widths": [
+      480,
+      630
+    ]
+  },
+  "close-tartan": {
+    "width": 520,
+    "height": 520,
+    "widths": [
+      480,
+      520
+    ]
+  },
+  "close-trio": {
+    "width": 400,
+    "height": 252,
+    "widths": [
+      400
+    ]
+  },
+  "close-hat": {
+    "width": 320,
+    "height": 430,
+    "widths": [
+      320
+    ]
+  },
+  "close-team": {
+    "width": 660,
+    "height": 490,
+    "widths": [
+      480,
+      660
     ]
   }
 }

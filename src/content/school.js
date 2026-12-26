@@ -3,7 +3,7 @@
 
 export const hero = {
   // One entry per line on large screens.
-  headline: ['Every child has a future', 'worth building.'],
+  headline: ['Every child', 'has a future', 'worth building.'],
   intro:
     'At Milestone Junior Level Up Academy, we believe every child deserves an environment where curiosity grows, confidence develops and learning creates opportunities.',
 };
