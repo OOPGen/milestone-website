@@ -4,15 +4,16 @@
    Setup (each in its own terminal):
      1. npm run build:phase1
      2. npm run test:mock
-     3. npx wrangler dev --local --port 4195 \
-          --var RESEND_API_KEY:test --var ENQUIRY_TO:office@example.test \
-          --var "ENQUIRY_FROM:Website <web@example.test>" \
+     3. npx wrangler dev --local --port 4195 --var RESEND_API_KEY:test \
           --var RESEND_API_BASE:http://127.0.0.1:4199 --var RATE_LIMIT_MAX:500
      4. npm run test:site */
+import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 const B = process.env.SITE_BASE || 'http://127.0.0.1:4195';
 const PAGES = ['/', '/about', '/academics', '/admissions', '/student-life', '/gallery', '/news', '/news/new-website', '/news/how-to-enquire', '/news/the-milestone-uniform', '/contact', '/privacy', '/terms'];
+// enquiries must reach the inbox that wrangler.toml names
+const INBOX = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8').match(/^ENQUIRY_TO = "(.+)"/m)?.[1];
 let failed = 0;
 const ok = (name, pass, detail = '') => { if (!pass) failed++; console.log(`${pass ? '  +' : '  ✗ FAIL'} ${name}${pass || !detail ? '' : ` (${detail})`}`); };
 const mock = p => fetch('http://127.0.0.1:4199' + p);
@@ -159,7 +160,7 @@ await mock('/__mode/slow'); await send.click();
 ok('Button shows loading state', await send.isDisabled() && (await send.innerText()) === 'Sending…');
 await page.locator('.form-sent').waitFor();
 const mail = await mailbox();
-ok('Success appears after delivery', mail.length === 1 && mail[0].to[0] === 'office@example.test' && mail[0].reply_to === 'parent@example.com');
+ok('Success appears after delivery', mail.length === 1 && mail[0].to[0] === INBOX && mail[0].reply_to === 'parent@example.com');
 await mock('/__mode/ok');
 
 await page.goto(B + '/contact', { waitUntil: 'networkidle' });

@@ -8,7 +8,7 @@ the website shows a dashed "To be confirmed" label and claims nothing.
 | Question | Why it matters | Where |
 |---|---|---|
 | **Address:** "1838 Raylands **Heritage**" or "1838 Raylands **Park Estate**"? | The gate banner and earlier website copy disagree. The site shows only "1838 Raylands, Gweru, Zimbabwe". | `src/siteConfig.js` → `address`, `mapUrl` |
-| **Enquiry inbox** | Forms cannot deliver until this is set. Parents are told plainly that the message was not sent, and offered WhatsApp and phone. | `ENQUIRY_TO` in `wrangler.toml`, see `DEPLOYMENT.md` |
+| **Email service key** | Enquiries go to `milestonejnrlevelupacademy@gmail.com`, but cannot be delivered until the key exists. Create the Resend account **with that same address**, because the temporary sender only delivers to its own account. Until then parents are told the message was not sent, and offered WhatsApp and phone. | `npx wrangler secret put RESEND_API_KEY` |
 | **Photo consent** for every published photograph | The pictures show children. | `src/content/gallery.js` |
 
 ## Facts to supply

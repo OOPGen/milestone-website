@@ -153,7 +153,7 @@ section 10.
 | Name | Kind | Purpose |
 |---|---|---|
 | `RESEND_API_KEY` | **Secret** | Authenticates to Resend. Server-side only. |
-| `ENQUIRY_TO` | Var | Monitored school inbox that receives enquiries. **Not yet confirmed.** |
+| `ENQUIRY_TO` | Var | Monitored school inbox that receives enquiries. Set to `milestonejnrlevelupacademy@gmail.com`. |
 | `ENQUIRY_FROM` | Var | Verified sender, e.g. `Milestone Website <website@yourdomain>`. |
 
 ### Recommended before launch
