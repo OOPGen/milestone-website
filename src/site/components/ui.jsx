@@ -41,17 +41,20 @@ export const Arrow = ({ href, children, ...rest }) => (
   <a className="arrow" href={href} {...rest}>{children} <span aria-hidden="true">→</span></a>
 );
 
-/** Temporary typographic logo: a milestone wearing the uniform stripe.
-    To use the official logo, replace the contents of this component. */
+/** The tree from the school's logo beside the school's name. The logo's own
+    lettering is unreadable at this size; LogoPanel shows it whole. */
 export function Logo() {
   return (
     <a className="logo" href="/" aria-label={`${site.name}, home`}>
-      <svg viewBox="0 0 36 46" width="36" height="46" aria-hidden="true">
-        <path d="M0 46V18a18 18 0 0 1 36 0v28z" className="logo-stone" />
-        <path d="M0 31h36v3H0zM0 37h36v3H0z" className="logo-stripe" />
-        <path d="M10 25V13.5l8 7 8-7V25" className="logo-m" />
-      </svg>
-      <span className="logo-type"><b>Milestone</b><span>Junior Academy</span></span>
+      <img src="/img/logo-tree.webp" width="170" height="140" alt="" />
+      <span className="logo-type"><b>Milestone Junior</b><span>Level Up Academy</span></span>
     </a>
   );
 }
+
+/** The complete official logo. It needs a white background. */
+export const LogoPanel = () => (
+  <a className="logo-panel" href="/" aria-label={`${site.name}, home`}>
+    <img src="/img/logo-full.webp" width="520" height="417" alt="" loading="lazy" />
+  </a>
+);

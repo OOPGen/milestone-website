@@ -75,9 +75,9 @@ for (const l of [...links].filter(l => l.startsWith('/'))) {
 ok(`All ${links.size} distinct links checked`, true);
 
 /* ---------- layout at common widths ---------- */
-await Promise.all([320, 360, 390, 430, 600, 768, 900, 1024, 1180, 1280, 1920].map(async width => {
+await Promise.all([320, 360, 390, 430, 600, 768, 900, 1024, 1180, 1280, 1366, 1440, 1920].map(async width => {
   const page = await ctx.newPage(); await page.setViewportSize({ width, height: 800 });
-  const wide = [];
+  const wide = [], clash = [];
   for (const p of PAGES) {
     await page.goto(B + p);
     if (await page.evaluate(() => {
@@ -86,6 +86,13 @@ await Promise.all([320, 360, 390, 430, 600, 768, 900, 1024, 1180, 1280, 1920].ma
       return document.documentElement.scrollWidth > w || [...document.querySelectorAll('main :is(h1,h2,h3,p,a,button,input,textarea), header a, footer a')].some(e => { const r = e.getBoundingClientRect(); return r.width && !e.closest('.sr,.trap') && (r.right > w + 1 || r.left < -1); });
     })) wide.push(p);
   }
+  // the school name, menu links and buttons must not run into each other
+  await page.goto(B + '/');
+  clash.push(...await page.evaluate(() => {
+    const parts = [...document.querySelectorAll('.header-in :is(.logo-type b, .nav a, .header-cta, .menu-btn)')].map(e => [e.innerText, e.getBoundingClientRect()]).filter(([, r]) => r.width);
+    return parts.slice(1).filter(([, r], i) => r.left < parts[i][1].right + 4).map(([t]) => t);
+  }));
+  ok(`Header items stay apart at ${width}px`, !clash.length, clash.join(', '));
   ok(`No sideways overflow at ${width}px`, !wide.length, wide.join(' ')); await page.close();
 }));
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Milestone Junior Academy: central site configuration
+   Milestone Junior Level Up Academy: central site configuration
 
    SINGLE SOURCE OF TRUTH for the school's name, tagline and contact details.
    Change a value here and it updates everywhere on the public website.
@@ -8,7 +8,7 @@
    ========================================================================== */
 
 export const site = {
-  name: 'Milestone Junior Academy',
+  name: 'Milestone Junior Level Up Academy',
   shortName: 'Milestone',
 
   // Proposed brand line. Change it here, or set to '' to remove it.

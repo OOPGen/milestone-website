@@ -5,13 +5,13 @@ export const hero = {
   // One entry per line on large screens.
   headline: ['Every child has a future', 'worth building.'],
   intro:
-    'At Milestone Junior Academy, we believe every child deserves an environment where curiosity grows, confidence develops and learning creates opportunities.',
+    'At Milestone Junior Level Up Academy, we believe every child deserves an environment where curiosity grows, confidence develops and learning creates opportunities.',
 };
 
 export const intro = {
   heading: 'A junior school that starts with the child',
   body: [
-    'Milestone Junior Academy is a school for young children in Gweru, Zimbabwe. Our purpose is to nurture each child’s potential and give them strong foundations for a lifetime of learning.',
+    'Milestone Junior Level Up Academy is a school for young children in Gweru, Zimbabwe. Our purpose is to nurture each child’s potential and give them strong foundations for a lifetime of learning.',
     'Children learn best when they feel safe, noticed and a little bit curious. That belief shapes how we want every school day to feel.',
   ],
   philosophy:

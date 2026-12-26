@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Cuff, Logo, Button, Tbc } from './ui.jsx';
+import { Cuff, Logo, LogoPanel, Button, Tbc } from './ui.jsx';
 import { site, contact, social, waLink } from '../../siteConfig.js';
 
 const NAV = [
@@ -23,7 +23,7 @@ function Header({ path }) {
 
   // Leave the menu if the window grows into the desktop layout.
   useEffect(() => {
-    const wide = matchMedia('(min-width: 1180px)');
+    const wide = matchMedia('(min-width: 1280px)');
     const onChange = () => wide.matches && menu.current?.open && menu.current.close();
     wide.addEventListener('change', onChange);
     return () => wide.removeEventListener('change', onChange);
@@ -59,7 +59,7 @@ function Footer() {
       <Cuff />
       <div className="wrap footer-grid">
         <div className="footer-brand">
-          <Logo />
+          <LogoPanel />
           <p>A welcoming junior school nurturing children’s potential, building confidence and laying strong foundations for lifelong learning.</p>
           <Button href="/admissions" kind="btn-light">Admissions</Button>
         </div>

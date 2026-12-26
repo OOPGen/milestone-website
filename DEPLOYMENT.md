@@ -1,4 +1,4 @@
-# Deployment guide — Milestone Junior Academy
+# Deployment guide — Milestone Junior Level Up Academy
 
 ## 0. How the public website is built (read this first)
 

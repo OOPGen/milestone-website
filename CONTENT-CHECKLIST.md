@@ -7,7 +7,6 @@ the website shows a dashed "To be confirmed" label and claims nothing.
 
 | Question | Why it matters | Where |
 |---|---|---|
-| **Name:** "Milestone Junior Academy" or "Milestone Junior **Level Up** Academy"? | The website uses the first. The school's logo, uniform badge, banner and email address use the second. | `src/siteConfig.js` → `site.name` |
 | **Address:** "1838 Raylands **Heritage**" or "1838 Raylands **Park Estate**"? | The gate banner and earlier website copy disagree. The site shows only "1838 Raylands, Gweru, Zimbabwe". | `src/siteConfig.js` → `address`, `mapUrl` |
 | **Enquiry inbox** | Forms cannot deliver until this is set. Parents are told plainly that the message was not sent, and offered WhatsApp and phone. | `ENQUIRY_TO` in `wrangler.toml`, see `DEPLOYMENT.md` |
 | **Photo consent** for every published photograph | The pictures show children. | `src/content/gallery.js` |
@@ -40,9 +39,10 @@ Originals are in `photography/`. Replace a file there, keeping its name, then ru
 
 ## Official logo
 
-The site uses a temporary typographic mark. To replace it, edit `Logo` in
-`src/site/components/ui.jsx` and `public/favicon.svg`. The existing logo file is
-`school-logo.webp`.
+The website uses the school's own logo, prepared from `school-logo.webp` by
+`python3 scripts/make-logo.py`. That file is a small picture whose slogan is cut
+off at the right, so the slogan is left out. If the school has the designer's
+original (SVG, PDF or a large PNG), please supply it.
 
 ## At launch
 

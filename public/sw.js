@@ -37,7 +37,7 @@ self.addEventListener('fetch', e => {
 });
 
 self.addEventListener('push', e => {
-  let data = { title: 'Milestone Junior Academy', body: 'There is a new announcement from the school.' };
+  let data = { title: 'Milestone Junior Level Up Academy', body: 'There is a new announcement from the school.' };
   try { data = { ...data, ...e.data.json() }; } catch { /* keep the default text */ }
   e.waitUntil(self.registration.showNotification(data.title, { body: data.body, icon: '/app-icon-192.png' }));
 });

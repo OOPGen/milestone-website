@@ -15,7 +15,7 @@ export const posts = [
     photo: 'team-red',
     published_at: null,
     body: [
-      'Welcome to the new Milestone Junior Academy website. We wanted a place where families can get to know the school, see real pictures of our pupils and find out how to reach us.',
+      'Welcome to the new Milestone Junior Level Up Academy website. We wanted a place where families can get to know the school, see real pictures of our pupils and find out how to reach us.',
       'You can read about how we think about learning, look through the gallery and send an admissions enquiry from your phone.',
       'Some details are still being confirmed with the school office, including class names, term dates and fees. Where something is not final, we say so on the page. If you need an answer before then, please send us a message.',
     ],
@@ -28,7 +28,7 @@ export const posts = [
     photo: null,
     published_at: null,
     body: [
-      'If you are considering Milestone Junior Academy for your child, the easiest first step is a short message.',
+      'If you are considering Milestone Junior Level Up Academy for your child, the easiest first step is a short message.',
       'You can use the enquiry form on the Admissions page, chat to us on WhatsApp or call the school. It helps if you tell us your child’s age and when you hope they might start.',
       'An enquiry does not commit you to anything. The school office will reply with what is available and suggest a time to visit.',
     ],
