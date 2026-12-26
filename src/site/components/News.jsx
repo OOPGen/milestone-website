@@ -1,12 +1,11 @@
 import React from 'react';
-import { Tbc } from './ui.jsx';
 import { formatDate, getEvents } from '../../content/news.js';
 import { waLink } from '../../siteConfig.js';
 
 export const Meta = ({ post }) => (
   <p className="meta">
     <span>{post.category}</span>
-    {post.published_at ? <time dateTime={post.published_at}>{formatDate(post.published_at)}</time> : <Tbc>Date to be added</Tbc>}
+    {post.published_at && <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>}
   </p>
 );
 
@@ -15,8 +14,7 @@ export function Events() {
   if (!events.length) {
     return (
       <div className="events-none">
-        <p className="events-none-title">No dates to show yet</p>
-        <p>Term dates and events will appear here once the school office confirms them.</p>
+        <p>The school office can give you the dates for this year’s terms and holidays.</p>
         <a className="arrow" href={waLink('Hello, could you tell me the school term dates?')} target="_blank" rel="noopener">Ask about term dates <span aria-hidden="true">→</span></a>
       </div>
     );

@@ -4,7 +4,7 @@
    SINGLE SOURCE OF TRUTH for the school's name, tagline and contact details.
    Change a value here and it updates everywhere on the public website.
 
-   Anything set to null is shown on the site as "To be confirmed".
+   Anything set to null is left off the site until it is filled in.
    ========================================================================== */
 
 export const site = {

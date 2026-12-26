@@ -1,7 +1,7 @@
 # Content checklist
 
 What the school still needs to confirm, and where each answer goes. Until then
-the website shows a dashed "To be confirmed" label and claims nothing.
+the website leaves the item out, and it appears by itself once filled in.
 
 ## Decide first
 
@@ -23,7 +23,6 @@ the website shows a dashed "To be confirmed" label and claims nothing.
 | Email `milestonejnrlevelupacademy@gmail.com`: is it monitored? | `src/siteConfig.js` → `email` |
 | Social media pages | `src/siteConfig.js` → `social` |
 | Term dates and events | `src/content/news.js` → `events` |
-| Publication dates for the three articles | `src/content/news.js` → `published_at` |
 
 ## Wording to approve
 

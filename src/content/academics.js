@@ -2,7 +2,7 @@
 
    LEVELS: when the school confirms its classes, fill in `levels` on each stage,
    e.g. levels: [{ name: 'Class name', ages: 'Ages x to y' }]. While the list is
-   empty the website shows "Class names to be confirmed" and claims nothing. */
+   empty the website leaves the classes out. */
 
 export const stages = [
   {

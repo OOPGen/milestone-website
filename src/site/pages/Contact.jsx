@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Tbc, Photo } from '../components/ui.jsx';
+import { Button, Photo } from '../components/ui.jsx';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { contact, site, waLink } from '../../siteConfig.js';
 
@@ -23,9 +23,8 @@ export default function Contact() {
             <address>{contact.address}</address>
             {contact.mapUrl
               ? <Button href={contact.mapUrl} target="_blank" rel="noopener">Get directions</Button>
-              : <p>Map and directions: <Tbc /><br />Please message us before you travel and we will tell you how to find the gate.</p>}
-            <h3>School hours</h3>
-            <p>{contact.hours || <Tbc />}</p>
+              : <p>Please message us before you travel and we will tell you how to find the gate.</p>}
+            {contact.hours && <><h3>School hours</h3><p>{contact.hours}</p></>}
           </div>
         </div>
       </section>

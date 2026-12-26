@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Cuff, Logo, LogoPanel, Button, Tbc } from './ui.jsx';
+import { Cuff, Logo, LogoPanel, Button } from './ui.jsx';
 import { site, contact, social, waLink } from '../../siteConfig.js';
 
 const NAV = [
@@ -73,12 +73,14 @@ function Footer() {
             <li><a href={contact.phoneHref}>{contact.phoneDisplay}</a></li>
             <li><a href={waLink(ADMISSIONS_MESSAGE)} target="_blank" rel="noopener">WhatsApp {contact.whatsappDisplay}</a></li>
             <li>{contact.address}</li>
-            <li>School hours: {contact.hours || <Tbc />}</li>
+            {contact.hours && <li>School hours: {contact.hours}</li>}
           </ul>
-          <h2>Follow us</h2>
-          {social.length
-            ? <ul>{social.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
-            : <p>Social media pages: <Tbc /></p>}
+          {social.length > 0 && (
+            <>
+              <h2>Follow us</h2>
+              <ul>{social.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+            </>
+          )}
         </div>
       </div>
       <div className="wrap footer-end">

@@ -1,10 +1,10 @@
 import React from 'react';
-import { Photo, Cuff, Button, Arrow, Tbc } from '../components/ui.jsx';
+import { Photo, Cuff, Button, Arrow } from '../components/ui.jsx';
 import { Events, Meta } from '../components/News.jsx';
 import { hero, intro, hopes } from '../../content/school.js';
 import { stages } from '../../content/academics.js';
 import { steps } from '../../content/admissions.js';
-import { getPosts } from '../../content/news.js';
+import { getPosts, getEvents } from '../../content/news.js';
 import { site, contact, waLink } from '../../siteConfig.js';
 
 function Stage({ stage }) {
@@ -12,7 +12,7 @@ function Stage({ stage }) {
     <>
       <h3>{stage.name}</h3>
       <p>{stage.summary}</p>
-      <p className="step-levels">{stage.levels.length ? stage.levels.map(l => l.name).join(', ') : <Tbc>Class names to be confirmed</Tbc>}</p>
+      {stage.levels.length > 0 && <p className="step-levels">{stage.levels.map(l => l.name).join(', ')}</p>}
     </>
   );
 }
@@ -115,7 +115,6 @@ export default function Home() {
             <dl className="join-contact">
               <div><dt>Call</dt><dd><a href={contact.phoneHref}>{contact.phoneDisplay}</a></dd></div>
               <div><dt>WhatsApp</dt><dd><a href={waLink(`Hello ${site.name}, I would like to ask about admissions.`)} target="_blank" rel="noopener">{contact.whatsappDisplay}</a></dd></div>
-              <div><dt>Documents needed</dt><dd><Tbc /></dd></div>
             </dl>
           </div>
           <ol className="road">{steps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
@@ -138,7 +137,7 @@ export default function Home() {
               {more.slice(0, 2).map(p => (
                 <article key={p.slug}><h3><a href={`/news/${p.slug}`}>{p.title}</a></h3><p>{p.summary}</p><Meta post={p} /></article>
               ))}
-              <div className="news-events"><h3>Coming up</h3><Events /></div>
+              <div className="news-events"><h3>{getEvents().length ? 'Coming up' : 'Term dates'}</h3><Events /></div>
             </div>
           </div>
         </div>

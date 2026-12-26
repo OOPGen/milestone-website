@@ -48,5 +48,5 @@ export const philosophy = [
 ];
 
 // Add { name, role, photo, bio } objects once details and photo consent are
-// supplied. While empty, the About page shows a labelled placeholder.
+// supplied. While empty, the About page leaves the list out.
 export const leadership = [];

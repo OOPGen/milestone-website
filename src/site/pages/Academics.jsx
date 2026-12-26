@@ -1,5 +1,5 @@
 import React from 'react';
-import { Photo, Button, Tbc } from '../components/ui.jsx';
+import { Photo, Button } from '../components/ui.jsx';
 import { stages, approach, environment } from '../../content/academics.js';
 
 export default function Academics() {
@@ -23,7 +23,7 @@ export default function Academics() {
               <div className="chart-name"><h3>{s.name}</h3><p>{s.summary}</p></div>
               <div className="chart-body">
                 <ul>{s.focus.map(f => <li key={f}>{f}</li>)}</ul>
-                <p className="chart-levels">Classes: {s.levels.length ? s.levels.map(l => `${l.name} (${l.ages})`).join(', ') : <Tbc />}</p>
+                {s.levels.length > 0 && <p className="chart-levels">Classes: {s.levels.map(l => `${l.name} (${l.ages})`).join(', ')}</p>}
               </div>
             </li>
           ))}

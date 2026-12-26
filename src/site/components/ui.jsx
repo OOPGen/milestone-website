@@ -20,19 +20,6 @@ export function Photo({ name, alt, sizes = '100vw', priority = false, className 
 /** The knitted cuff from the school jersey: the site's signature divider. */
 export const Cuff = ({ className = '' }) => <div className={`cuff ${className}`} aria-hidden="true" />;
 
-/** Visible label for anything the school has not confirmed yet. */
-export const Tbc = ({ children = 'To be confirmed' }) => <span className="tbc">{children}</span>;
-
-export function Placeholder({ title, children }) {
-  return (
-    <div className="placeholder">
-      <Tbc />
-      <p className="placeholder-title">{title}</p>
-      <p>{children}</p>
-    </div>
-  );
-}
-
 export const Button = ({ href, kind = '', children, ...rest }) => (
   <a className={`btn ${kind}`} href={href} {...rest}><span>{children}</span></a>
 );

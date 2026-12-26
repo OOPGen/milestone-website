@@ -31,11 +31,6 @@
 .arrow:hover { background-size: 100% 2px; }
 .arrow:hover span { translate: 5px 0; }
 
-/* To be confirmed */
-.tbc { display: inline-block; padding: 1px 9px 2px; border: 1px dashed currentcolor; border-radius: 3px; font: 500 .875rem/1.5 var(--sans); letter-spacing: 0; color: var(--grey-dark); }
-:is(.footer, .step-purple, .step-knit) .tbc { color: inherit; }
-.placeholder { max-width: 560px; margin-block: 28px; padding: 26px 28px 28px; border: 1px dashed var(--grey); background: var(--white); color: var(--grey-dark); }
-.placeholder-title { margin: 14px 0 4px; font: 500 1.3rem/1.3 var(--serif); color: var(--charcoal); }
 
 /* Logo */
 .logo { display: inline-flex; align-items: center; gap: 12px; color: var(--deep); text-decoration: none; }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Photo, Cuff, Arrow, Button, Placeholder } from '../components/ui.jsx';
+import { Photo, Cuff, Arrow, Button } from '../components/ui.jsx';
 import { vision, mission, values, philosophy, leadership } from '../../content/school.js';
 
 export default function About() {
@@ -42,10 +42,7 @@ export default function About() {
               <li key={l.name}>{l.photo && <Photo name={l.photo} sizes="280px" alt={l.name} />}<h3>{l.name}</h3><p className="role">{l.role}</p><p>{l.bio}</p></li>
             ))}</ul>
           ) : (
-            <>
-              <p>Children do well when the adults around them are kind, steady and pleased to see them. We are looking forward to introducing ours properly.</p>
-              <Placeholder title="School leadership">Names, roles and a short welcome from the head of school will be added when the school supplies them.</Placeholder>
-            </>
+            <p>Children do well when the adults around them are kind, steady and pleased to see them. The best way to get to know ours is to come and say hello.</p>
           )}
           <Button href="/contact">Talk to the school</Button>
         </div>

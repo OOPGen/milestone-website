@@ -1,5 +1,5 @@
 import React from 'react';
-import { Photo, Cuff, Arrow, Placeholder } from '../components/ui.jsx';
+import { Photo, Cuff, Arrow } from '../components/ui.jsx';
 import { activities } from '../../content/academics.js';
 
 const OUTFITS = [
@@ -44,12 +44,12 @@ export default function StudentLife() {
         </div>
       </section>
 
-      <section className="clubs wrap">
-        <div><h2>Activities and clubs</h2><Arrow href="/contact">Ask the school</Arrow></div>
-        {activities.length
-          ? <dl>{activities.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-          : <Placeholder title="This year’s activities">The school is confirming which activities are running. They will be listed here. In the meantime, the office can tell you what is on offer.</Placeholder>}
-      </section>
+      {activities.length > 0 && (
+        <section className="clubs wrap">
+          <div><h2>Activities and clubs</h2><Arrow href="/contact">Ask the school</Arrow></div>
+          <dl>{activities.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        </section>
+      )}
     </>
   );
 }

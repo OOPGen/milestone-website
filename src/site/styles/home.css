@@ -116,6 +116,6 @@
 .news-side article p:not(.meta) { margin-top: 8px; }
 .news-events { padding: 28px; background: var(--light); }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 14px; font-size: .95rem; color: var(--grey-dark); } .meta > span:first-child { font-weight: 600; color: var(--purple); }
-.events-none { margin-top: 10px; } .events-none-title { font-weight: 600; }
+.events-none { margin-top: 10px; }
 .events li { display: grid; gap: 4px; padding-block: 16px; border-top: 1px solid var(--soft); } .events time { font-weight: 600; color: var(--purple); }
 @media (min-width: 900px) { .news-grid { grid-template-columns: 7fr 5fr; } }

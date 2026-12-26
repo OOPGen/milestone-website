@@ -22,6 +22,7 @@
 .belief-photo img { aspect-ratio: 1; object-fit: cover; object-position: 50% 62%; }
 .belief-text { padding: 56px var(--gutter) 72px; display: grid; gap: 30px; justify-items: start; } .belief-text h3 { margin-bottom: 8px; } .belief-text p { max-width: 54ch; }
 @media (min-width: 900px) { .belief { grid-template-columns: 5fr 7fr; } .belief-photo img { height: 100%; aspect-ratio: auto; position: absolute; inset: 0; } .belief-photo { position: relative; } .belief-text { padding: var(--section) var(--edge) var(--section) clamp(48px, 7vw, 112px); } }
+.people .btn { margin-top: 28px; }
 .people { display: grid; gap: 48px; padding-block: var(--section); } .people > div > p { max-width: 50ch; margin-top: 20px; } .people > img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 60%; }
 .leaders { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px; margin-block: 32px; } .leaders .role { color: var(--purple); font-weight: 600; } .leaders img { margin-bottom: 14px; }
 @media (min-width: 900px) { .people { grid-template-columns: 7fr 5fr; gap: clamp(56px, 8vw, 128px); align-items: center; } }
@@ -69,7 +70,7 @@
 .faqs summary { position: relative; padding: 20px 44px 20px 0; font: 500 1.25rem/1.35 var(--serif); cursor: pointer; list-style: none; } .faqs summary::-webkit-details-marker { display: none; } .faqs summary:hover { color: var(--purple); }
 .faqs summary::before, .faqs summary::after { content: ''; position: absolute; right: 6px; top: 32px; width: 16px; height: 2.5px; background: var(--purple); transition: rotate .3s var(--ease); } .faqs summary::after { rotate: 90deg; } .faqs [open] summary::after { rotate: 0deg; }
 .faqs details p { max-width: 58ch; padding-bottom: 24px; }
-@media (min-width: 1000px) { .needs { grid-template-columns: 5fr 7fr; gap: clamp(56px, 7vw, 112px); } }
+@media (min-width: 1000px) { .needs:not(.needs-one) { grid-template-columns: 5fr 7fr; gap: clamp(56px, 7vw, 112px); } .needs-one > div { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(56px, 7vw, 112px); } }
 
 /* ---- Student life: photograph first ---- */
 .sl-open { background: var(--deep); } .sl-open img { height: clamp(320px, 74vh, 780px); object-fit: cover; object-position: 50% 58%; }
@@ -82,7 +83,7 @@
 .outfits { background: var(--ivory); padding-block: calc(var(--section) + 40px) var(--section); } .outfits h2 + p { margin-top: 14px; } .outfits ul { display: grid; gap: 44px; margin-top: 44px; } .outfits h3 { margin: 18px 0 4px; color: var(--purple); }
 .outfits img { aspect-ratio: 4 / 3; object-fit: cover; }
 @media (min-width: 900px) { .outfits ul { grid-template-columns: 7fr 5fr; column-gap: 40px; } .outfits li:nth-child(1) { grid-row: span 2; } .outfits li:nth-child(1) img { aspect-ratio: 1 / 1.02; object-position: 62% 50%; } }
-.clubs { padding-block: var(--section); display: grid; gap: 12px var(--gap); } .clubs h2 { margin-bottom: 14px; } @media (min-width: 900px) { .clubs { grid-template-columns: 5fr 7fr; } .clubs .placeholder { margin-top: 0; max-width: none; } } .clubs dl { margin-block: 32px; } .clubs dl div { padding-block: 18px; border-top: 1px solid var(--line); } .clubs dt { font: 500 1.6rem/1.2 var(--serif); color: var(--purple); }
+.clubs { padding-block: var(--section); display: grid; gap: 12px var(--gap); } .clubs h2 { margin-bottom: 14px; } @media (min-width: 900px) { .clubs { grid-template-columns: 5fr 7fr; } } .clubs dl { margin-block: 32px; } .clubs dl div { padding-block: 18px; border-top: 1px solid var(--line); } .clubs dt { font: 500 1.6rem/1.2 var(--serif); color: var(--purple); }
 
 /* ---- Gallery ---- */
 .gal-open { padding-block: clamp(44px, 6vw, 88px) 36px; } .gal-open h1 { color: var(--deep); } .gal-open > p:not(.sr) { margin-top: 12px; font-size: var(--lede); }

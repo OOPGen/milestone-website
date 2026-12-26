@@ -1,5 +1,5 @@
 import React from 'react';
-import { Photo, Button, Placeholder } from '../components/ui.jsx';
+import { Photo, Button } from '../components/ui.jsx';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import { steps, requirements, faqs } from '../../content/admissions.js';
 import { contact, site, waLink } from '../../siteConfig.js';
@@ -36,13 +36,13 @@ export default function Admissions() {
         </div>
       </section>
 
-      <section className="needs wrap">
-        <div>
-          <h2>What you will need</h2>
-          {requirements.length
-            ? <ul className="ticks">{requirements.map(([t, d]) => <li key={t}><b>{t}</b> {d}</li>)}</ul>
-            : <Placeholder title="Admission requirements">The school is confirming which documents and forms it asks for. Until they are listed here, please check with the office.</Placeholder>}
-        </div>
+      <section className={requirements.length ? 'needs wrap' : 'needs needs-one wrap'}>
+        {requirements.length > 0 && (
+          <div>
+            <h2>What you will need</h2>
+            <ul className="ticks">{requirements.map(([t, d]) => <li key={t}><b>{t}</b> {d}</li>)}</ul>
+          </div>
+        )}
         <div>
           <h2>Questions parents ask</h2>
           <div className="faqs">{faqs.map(([q, a]) => <details key={q} name="faq"><summary>{q}</summary><p>{a}</p></details>)}</div>

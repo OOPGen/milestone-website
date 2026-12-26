@@ -1,7 +1,7 @@
 import React from 'react';
 import { Photo, Arrow, Button } from '../components/ui.jsx';
 import { Events, Meta } from '../components/News.jsx';
-import { getPosts } from '../../content/news.js';
+import { getPosts, getEvents } from '../../content/news.js';
 
 export function News() {
   const posts = getPosts();
@@ -17,7 +17,7 @@ export function News() {
             </article>
           ))}
         </div>
-        <aside aria-labelledby="events"><h2 id="events">Events and term dates</h2><Events /></aside>
+        <aside aria-labelledby="events"><h2 id="events">{getEvents().length ? 'Events and term dates' : 'Term dates'}</h2><Events /></aside>
       </div>
     </div>
   );

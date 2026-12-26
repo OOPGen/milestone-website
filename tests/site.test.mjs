@@ -61,7 +61,8 @@ await Promise.all(PAGES.map(async p => {
   });
   titles.add(info.title); descriptions.add(info.description);
   info.links.forEach(l => links.add(l));
-  const bad = [res.status() !== 200 && 'status', !info.og && 'og', !info.canonical && 'canonical', info.broken.length && 'broken images', info.noAlt && 'missing alt', info.h1 !== 1 && 'h1 count', info.skips && 'heading order', info.unnamed && 'unnamed control', info.ids && 'duplicate ids'].filter(Boolean);
+  const unfinished = await page.evaluate(() => /to be (added|confirmed)|coming soon|\bTBC\b/i.test(document.body.innerText));
+  const bad = [unfinished && 'placeholder text', res.status() !== 200 && 'status', !info.og && 'og', !info.canonical && 'canonical', info.broken.length && 'broken images', info.noAlt && 'missing alt', info.h1 !== 1 && 'h1 count', info.skips && 'heading order', info.unnamed && 'unnamed control', info.ids && 'duplicate ids'].filter(Boolean);
   ok(`${p} is sound`, !bad.length, bad.join(', '));
   await page.close();
 }));
