@@ -19,9 +19,9 @@ export const site = {
   // confirmed yet, so this is the Cloudflare preview address.
   url: 'https://milestone-website.jeremichaeljunior.workers.dev',
 
-  // LAUNCH SWITCH. While false, every page asks search engines not to index it.
-  // Set to true when the school approves the site for the public.
-  searchable: false,
+  // While false, every page asks search engines not to index it.
+  // Turned on at the owner's request in December 2026.
+  searchable: true,
 };
 
 export const contact = {

@@ -48,6 +48,6 @@ original (SVG, PDF or a large PNG), please supply it.
 
 1. Set `site.url` to the final domain in `src/siteConfig.js`. Canonical links,
    social previews, the sitemap and robots.txt all follow.
-2. Set `site.searchable` to `true`. Until then every page asks search engines not
+2. Done: `site.searchable` is `true`. Set it to `false` to ask search engines not
    to index it.
 3. Send a real enquiry and confirm it arrives in the school's inbox.
