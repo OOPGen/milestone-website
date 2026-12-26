@@ -26,12 +26,12 @@ mention `app.js`, `legacyMarkup.js`, `_redirects`, or editing `robots.txt`,
   replaced by a query.
 - Tests: `npm run test:site` (setup steps are at the top of the file).
 
-Forms need `RESEND_API_KEY`, `ENQUIRY_TO` and `ENQUIRY_FROM` (section 2). Turnstile
-spam protection is optional but recommended; a hidden trap field and a rate limit
-are always on.
+The website's forms open WhatsApp with the message ready to send to
+`contact.whatsappDigits` in `src/siteConfig.js`, so they need no key. The email
+endpoint described below (`/api/enquiry`, `RESEND_API_KEY`, `ENQUIRY_TO`,
+`ENQUIRY_FROM`, Turnstile) still works but no form uses it.
 
-**Status: prepared, not deployed.** Everything in this repo is ready to build
-and ship. The final `wrangler deploy` has deliberately not been run.
+**Status: live.** Every push to `main` is built and published by Cloudflare.
 
 Before deploying, read [`CONTENT-CHECKLIST.md`](CONTENT-CHECKLIST.md) — 18
 content items are still outstanding. None of them block deployment (the site

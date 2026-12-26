@@ -9,9 +9,9 @@ export const Privacy = () => (
     <h1>Privacy policy</h1>
     <p>We use information submitted through this website only to respond to enquiries, process admissions applications and communicate important school updates.</p>
     <h2>Information we collect</h2>
-    <p>Our forms ask for a parent or guardian’s name, email address and, if you choose to give it, a phone number. The admissions form also asks for your child’s first name and their age or class.</p>
+    <p>Our forms ask for a parent or guardian’s name. The admissions form also asks for your child’s first name and their age or class.</p>
     <h2>How your message reaches us</h2>
-    <p>When you send a form, your message is delivered to the school by email, using an email delivery service. This website does not keep a copy. If you contact us on WhatsApp, WhatsApp’s own terms apply.</p>
+    <p>Our forms open WhatsApp with your message written for you. It reaches the school only when you press send, and the school will then see your WhatsApp number. This website does not receive or keep a copy. WhatsApp’s own terms and privacy policy apply.</p>
     <h2>How we protect information</h2>
     <p>Access to admissions, messages and documents should be limited to authorised school administrators. We do not sell personal information.</p>
     <h2>Contact</h2>

@@ -47,14 +47,6 @@ export const contact = {
 // Add { label: 'Facebook', url: 'https://…' } for each official account.
 export const social = [];
 
-/**
- * Cloudflare Turnstile site key. Public by design. The matching
- * TURNSTILE_SECRET_KEY is a Worker secret and never appears here.
- * While empty, no widget is shown and the Worker skips verification.
- */
-export const turnstileSiteKey =
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_TURNSTILE_SITE_KEY) || '';
-
 /** Build an official wa.me click-to-chat link with a pre-filled message. */
 export function waLink(message) {
   return 'https://wa.me/' + contact.whatsappDigits +

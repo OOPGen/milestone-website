@@ -8,7 +8,6 @@ the website leaves the item out, and it appears by itself once filled in.
 | Question | Why it matters | Where |
 |---|---|---|
 | **Address:** "1838 Raylands **Heritage**" or "1838 Raylands **Park Estate**"? | The gate banner and earlier website copy disagree. The site shows only "1838 Raylands, Gweru, Zimbabwe". | `src/siteConfig.js` → `address`, `mapUrl` |
-| **Email service key** | Enquiries go to `milestonejnrlevelupacademy@gmail.com`, but cannot be delivered until the key exists. Create the Resend account **with that same address**, because the temporary sender only delivers to its own account. Until then parents are told the message was not sent, and offered WhatsApp and phone. | `npx wrangler secret put RESEND_API_KEY` |
 | **Photo consent** for every published photograph | The pictures show children. | `src/content/gallery.js` |
 
 ## Facts to supply
@@ -48,4 +47,4 @@ original (SVG, PDF or a large PNG), please supply it.
    social previews, the sitemap and robots.txt all follow.
 2. Done: `site.searchable` is `true`. Set it to `false` to ask search engines not
    to index it.
-3. Send a real enquiry and confirm it arrives in the school's inbox.
+3. Send a real enquiry from the website and confirm it arrives on the school's WhatsApp.

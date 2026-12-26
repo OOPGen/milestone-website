@@ -1,23 +1,17 @@
 /* End-to-end tests for the public website, run in a real browser against the
-   real Worker runtime, with a local stand-in for the email provider.
+   real Worker runtime. WhatsApp itself is replaced by a stand-in page.
 
    Setup (each in its own terminal):
      1. npm run build:phase1
-     2. npm run test:mock
-     3. npx wrangler dev --local --port 4195 --var RESEND_API_KEY:test \
-          --var RESEND_API_BASE:http://127.0.0.1:4199 --var RATE_LIMIT_MAX:500
-     4. npm run test:site */
+     2. npx wrangler dev --local --port 4195
+     3. npm run test:site */
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 const B = process.env.SITE_BASE || 'http://127.0.0.1:4195';
 const PAGES = ['/', '/about', '/academics', '/admissions', '/student-life', '/gallery', '/news', '/news/new-website', '/news/how-to-enquire', '/news/the-milestone-uniform', '/contact', '/privacy', '/terms'];
-// enquiries must reach the inbox that wrangler.toml names
-const INBOX = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8').match(/^ENQUIRY_TO = "(.+)"/m)?.[1];
 let failed = 0;
 const ok = (name, pass, detail = '') => { if (!pass) failed++; console.log(`${pass ? '  +' : '  ✗ FAIL'} ${name}${pass || !detail ? '' : ` (${detail})`}`); };
-const mock = p => fetch('http://127.0.0.1:4199' + p);
-const mailbox = async () => (await mock('/__received')).json();
 const get = p => fetch(B + p, { redirect: 'manual' });
 
 /* ---------- serving ---------- */
@@ -132,50 +126,39 @@ await page.keyboard.press('Escape');
 ok('Escape closes the lightbox', !(await box.evaluate(d => d.open)));
 ok('Focus returns to the photo', await page.evaluate(() => !!document.activeElement.closest('.gal')));
 
-/* ---------- forms ---------- */
-await mock('/__reset'); await mock('/__mode/ok');
+/* ---------- forms: each opens WhatsApp with the answers ---------- */
+const NUMBER = readFileSync(new URL('../src/siteConfig.js', import.meta.url), 'utf8').match(/whatsappDigits: '(\d+)'/)[1];
+await ctx.route('https://wa.me/**', r => r.fulfill({ contentType: 'text/html', body: 'WhatsApp' }));
+let opened = 0; ctx.on('page', () => opened++);
+const submit = async () => {
+  const [tab] = await Promise.all([ctx.waitForEvent('page'), page.locator('form.form button[type=submit]').click()]);
+  await tab.waitForURL('https://wa.me/**'); const url = new URL(tab.url()); await tab.close();
+  return { to: url.pathname.slice(1), text: url.searchParams.get('text') };
+};
 await page.goto(B + '/admissions', { waitUntil: 'networkidle' });
-const form = page.locator('form.form'), send = form.locator('button[type=submit]');
-await send.click();
-ok('Empty form shows errors', await form.locator('.error').count() === 5, await form.locator('.error').count());
+const form = page.locator('form.form');
+await form.locator('button[type=submit]').click();
+ok('Empty form shows errors and opens nothing', await form.locator('.error').count() === 4 && opened === 0, await form.locator('.error').count());
 ok('Focus goes to the first error', await page.evaluate(() => document.activeElement.name) === 'parent');
 await page.getByLabel('Your name').fill('Test Parent');
-await page.getByLabel('Email address').fill('not-an-email');
 await page.getByLabel('Child’s first name').fill('Test');
 await page.getByLabel('Child’s age or class').fill('4 years old');
+await page.getByLabel('Anything you would like').fill('Fees & times? 100% sure #1\nThank you 😀');
 await form.locator('[name=consent]').check();
-await send.click();
-ok('Bad email is refused', (await form.locator('.error').innerText()).includes('valid email') && (await mailbox()).length === 0);
-await page.getByLabel('Email address').fill('parent@example.com');
-
-const networkErrors = errors.length; // the failures below log expected console errors
-await mock('/__mode/fail'); await send.click();
-await form.locator('.form-failed').waitFor();
-ok('Failure is reported honestly', (await form.locator('.form-failed').innerText()).includes('has not received it'));
-ok('Answers survive a failure', await page.getByLabel('Your name').inputValue() === 'Test Parent');
-const wa = await form.getByRole('link', { name: 'Send it on WhatsApp instead' }).getAttribute('href');
-ok('WhatsApp fallback carries the answers', decodeURIComponent(wa).includes('4 years old'));
-errors.length = networkErrors;
-
-await mock('/__mode/slow'); await send.click();
-ok('Button shows loading state', await send.isDisabled() && (await send.innerText()) === 'Sending…');
-await page.locator('.form-sent').waitFor();
-const mail = await mailbox();
-ok('Success appears after delivery', mail.length === 1 && mail[0].to[0] === INBOX && mail[0].reply_to === 'parent@example.com');
-await mock('/__mode/ok');
+const sent = await submit();
+ok('Enquiry goes to the school number', sent.to === NUMBER, sent.to);
+ok('Enquiry carries every answer intact', ['My name: Test Parent', 'Child’s first name: Test', '4 years old', 'Fees & times? 100% sure #1\nThank you 😀'].every(s => sent.text.includes(s)), sent.text);
+const note = page.locator('.form-sent');
+ok('Page says the parent must still press send', (await note.innerText()).includes('only when you press send'));
+ok('Page offers the link again', new URL(await note.getByRole('link', { name: 'Open it here' }).getAttribute('href')).searchParams.get('text') === sent.text);
+await page.getByRole('button', { name: 'Change my message' }).click();
+ok('Answers are kept for changes', await page.getByLabel('Your name').inputValue() === 'Test Parent');
 
 await page.goto(B + '/contact', { waitUntil: 'networkidle' });
-await page.getByLabel('Your name').fill('Visitor'); await page.getByLabel('Email address').fill('v@example.com'); await page.getByLabel('Your message').fill('Hello <b>there</b>');
-await page.locator('[name=consent]').check(); await page.getByRole('button', { name: 'Send message' }).dblclick().catch(() => {});
-await page.locator('.form-sent').waitFor();
-const mail2 = await mailbox();
-ok('Contact form delivers once, even on a double click', mail2.length === 2, mail2.length);
-ok('Submitted markup is escaped in the email', mail2.at(-1).html.includes('&lt;b&gt;'));
-await page.getByRole('button', { name: 'Send another message' }).click();
-await page.getByLabel('Your name').fill('Bot'); await page.getByLabel('Email address').fill('b@example.com'); await page.getByLabel('Your message').fill('spam'); await page.locator('[name=consent]').check();
-await page.evaluate(() => { const f = document.querySelector('form.form'); f.elements.website.value = 'x'; f.requestSubmit(); });
-await page.locator('.form-sent').waitFor();
-ok('Honeypot messages are dropped', (await mailbox()).length === 2);
+await page.getByLabel('Your name').fill('Visitor'); await page.getByLabel('Your message').fill('Hello there');
+await page.locator('[name=consent]').check();
+const msg = await submit();
+ok('Contact form opens WhatsApp too', msg.to === NUMBER && msg.text.includes('Message: Hello there'));
 
 /* ---------- without JavaScript, and offline ---------- */
 const plain = await (await browser.newContext({ javaScriptEnabled: false })).newPage();

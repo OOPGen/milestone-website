@@ -119,9 +119,7 @@
 .error { margin-top: 7px; font-size: .97rem; font-weight: 500; color: var(--error); }
 .consent { display: flex; gap: 13px; align-items: flex-start; padding-block: 6px; }
 .consent input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--purple); }
-.form-failed, .form-sent { background: var(--white); border: 1.5px solid var(--error); padding: 24px 26px; }
-.form-failed .arrow { margin-right: 28px; }
-.form-sent { border-color: var(--purple); display: grid; gap: 14px; justify-items: start; align-content: center; padding: clamp(28px, 5vw, 56px); }
+.form-sent { background: var(--white); border: 1.5px solid var(--purple); display: grid; gap: 14px; justify-items: start; align-content: center; padding: clamp(28px, 5vw, 56px); }
 .form-sent h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--deep); }
 
 /* Road: numbered steps along a stripe, each marked by a milestone */
