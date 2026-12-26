@@ -41,7 +41,7 @@ export const contact = {
   // Contact page then shows a directions button instead of the placeholder.
   mapUrl: null,
 
-  hours: null, // e.g. 'Monday to Friday, 07:00 to 16:30'
+  hours: '8:00am to 4:00pm', // days not given yet, e.g. 'Monday to Friday, ...'
 };
 
 // Add { label: 'Facebook', url: 'https://…' } for each official account.

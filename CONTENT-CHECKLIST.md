@@ -19,7 +19,7 @@ the website leaves the item out, and it appears by itself once filled in.
 | Activities running this year | `src/content/academics.js` → `activities` |
 | Required admission documents | `src/content/admissions.js` → `requirements` |
 | Leadership names, roles, photos | `src/content/school.js` → `leadership` |
-| School hours | `src/siteConfig.js` → `hours` |
+| Which days the school hours (8:00am to 4:00pm) apply to | `src/siteConfig.js` → `hours` |
 | Email `milestonejnrlevelupacademy@gmail.com`: is it monitored? | `src/siteConfig.js` → `email` |
 | Social media pages | `src/siteConfig.js` → `social` |
 | Term dates and events | `src/content/news.js` → `events` |
