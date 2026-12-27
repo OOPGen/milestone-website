@@ -9,7 +9,7 @@ export const hero = {
     [['Grow', 'hero-grow'], ['Into']],
     [['Great', 'hero-bold'], ['Futures.', 'hero-gold']],
   ],
-  text: 'At Milestone Junior Academy, we nurture curiosity, build confidence and inspire young minds to achieve their dreams.',
+  text: 'At Milestone Junior Level Up Academy, we nurture curiosity, build confidence and inspire young minds to achieve their dreams.',
   cta: { label: 'Discover Our School', href: '/about' },
   // The first photograph is the main one. `name` comes from photos.json (see
   // scripts/optimise-photos.py); x, y and mobileX say which part stays in view.
