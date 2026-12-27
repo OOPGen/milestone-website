@@ -50,7 +50,6 @@ export const activities = [
   ['Robotics', 'Making things move, and working out why they did.', 'robotics'],
   ['Music', 'Singing, rhythm and the pleasure of making a sound together.', 'music'],
   ['Foreign languages', 'New words and greetings, while young ears are listening.', 'languages'],
-  ['Golf', 'A small club, a steady swing and a good deal of patience.', 'golf'],
   ['Excursions', 'Learning that starts beyond the school gate.', 'excursions'],
 ];
 
