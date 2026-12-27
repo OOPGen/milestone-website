@@ -164,6 +164,6 @@
 @media (max-width: 310px) {
   h1, h2, .join h2, .prog-head h2, .welcome h2 { font-size: 2.15rem !important; }
   .menu-btn { flex: none; font-size: .95rem; padding-inline: 9px; } .menu-lines { display: none; } .header .logo-type { font-size: .8em; } .header .logo img { height: 34px !important; }
-  .hero h1 { font-size: 1.62rem !important; } .hero-slides button { min-width: 34px; padding-inline: 6px; }
-  .why ul { grid-template-columns: 1fr !important; } .hero-scroll { display: none; } .hero-foot { justify-content: flex-end; }
+  .hero h1 { font-size: 1.62rem !important; } .hero .hero-slides button { min-width: 34px; padding-inline: 6px; }
+  .why ul { grid-template-columns: 1fr !important; } .hero .hero-scroll { display: none; } .hero .hero-foot { justify-content: flex-end; }
 }
