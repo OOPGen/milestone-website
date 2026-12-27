@@ -15,7 +15,7 @@
 }
 
 /* ---- Philosophy: three plates, rising ---- */
-.pillars { padding-block: var(--section); background: radial-gradient(60% 70% at 100% 0, rgb(86 48 122 / .55), transparent) var(--deep); }
+.pillars { padding-block: var(--section); background: var(--dusk); }
 .pillars-head h2 { margin-top: 22px; max-width: 9em; }
 .pillars ul { display: grid; gap: 16px; margin-top: 48px; }
 .pillars h3 { margin: 30px 0 12px; font-size: clamp(2rem, 1.6rem + 1.3vw, 2.9rem); }
@@ -45,7 +45,7 @@
 }
 
 /* ---- Why Milestone: purple plates around one large one ---- */
-.why { padding-block: var(--section); background: radial-gradient(70% 45% at 0 0, rgb(86 48 122 / .6), transparent) var(--deep); }
+.why { padding-block: var(--section); background: var(--dusk); }
 .why .card { background-color: rgb(255 255 255 / .06); }
 .why-head p { max-width: 36ch; margin-top: 16px; color: #d5ccd9; font-size: var(--lede); line-height: 1.5; }
 .why ul { display: grid; gap: 12px; margin-top: 44px; }
@@ -79,7 +79,7 @@
 @media (min-width: 900px) { .words dl { margin-top: 48px; } .words dl > div { display: flex; align-items: baseline; gap: clamp(28px, 3.4vw, 56px); padding: 10px 0 26px calc(var(--i) * 5.4vw); } .words dd { max-width: 25ch; margin: 0; } }
 
 /* ---- Admissions ---- */
-.join { padding-block: var(--section); background: radial-gradient(70% 60% at 0 100%, rgb(86 48 122 / .7), transparent) var(--deep); }
+.join { padding-block: var(--section); background: var(--dusk); }
 .join-grid { display: grid; gap: 48px; }
 .join h2 { margin-top: 26px; font-size: clamp(3.1rem, 1.7rem + 5.6vw, 7.4rem); line-height: .95; letter-spacing: -.038em; color: var(--ivory); }
 .join-head > p:not(.label) { max-width: 40ch; margin-top: 28px; font-size: var(--lede); line-height: 1.55; color: #ddd3e3; }

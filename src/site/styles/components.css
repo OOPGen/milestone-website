@@ -108,7 +108,7 @@
 .px img { width: 100%; height: 100%; object-fit: cover; scale: 1.1; }
 
 /* Footer */
-.footer { background: var(--charcoal); }
+.footer { background: linear-gradient(#1d0c30, var(--night) 40%); }
 .footer-tag { padding-top: clamp(64px, 8vw, 128px); font: 400 clamp(2.9rem, 7.6vw, 7.8rem)/1 var(--serif); letter-spacing: -.035em; color: var(--ivory); } .footer-tag span { display: block; }
 .footer-grid { display: grid; gap: 44px; margin-top: clamp(44px, 5vw, 80px); padding-block: clamp(44px, 5vw, 72px) 56px; background: linear-gradient(var(--gold-line), var(--gold-line)) 50% 0 / calc(100% - 2 * var(--edge)) 1px no-repeat; }
 .footer-brand p { max-width: 38ch; margin-top: 26px; color: #cfc7d2; }

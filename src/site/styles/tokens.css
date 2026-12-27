@@ -6,24 +6,26 @@
 :root {
   /* Brand */
   --purple: #56307a;       /* links and buttons: between the logo purple and deep */
-  --deep: #241333;
+  --deep: #241038;
+  /* The hero's own light: violet glowing up out of night. Every dark section uses it. */
+  --dusk: radial-gradient(75% 60% at 0 100%, rgb(125 55 185 / .5), transparent), radial-gradient(60% 55% at 100% 0, rgb(113 59 156 / .34), transparent), #1d0c30;
   --soft: #a98bc5;
-  --light: #e8e0ec;
+  --light: #e8def2;
   --grey: #697783;        /* uniform grey: surfaces and large elements */
   --grey-dark: #505c67;   /* the same grey, darkened for text and white-on-grey */
   --charcoal: #17151a;
-  --ivory: #f2ede5;
-  --paper: #faf7f2;       /* page background */
+  --ivory: #f3edf9;
+  --paper: #fcfaff;       /* page background */
   --white: #fff;
   --lilac: #d9c6ec;       /* readable accent on purple surfaces */
-  --line: #d9d0cb;
+  --line: #dad0e4;
   --error: #a3213c;
 
   --night: #170a26;       /* the purple at its darkest, behind the hero */
   --glow: #b45cf0;        /* bright purple, on night only */
-  --gold: #c5a46d;        /* antique gold: lines, icons, small labels on dark */
+  --gold: #dcb474;        /* the hero gold: lines, icons, small labels on dark */
   --gold-ink: #7a5c2b;    /* the same gold, dark enough to read on ivory */
-  --gold-line: rgb(197 164 109 / .3);
+  --gold-line: rgb(220 180 116 / .32);
 
   /* Type */
   --serif: Newsreader, Georgia, 'Times New Roman', serif;
