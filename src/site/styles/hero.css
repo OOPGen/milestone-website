@@ -11,7 +11,7 @@
 .hero-stage::after { content: ''; position: absolute; inset: max(43%, 372px) 0 auto; height: 21%; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
 
 /* Light: night on the reading side, a violet glow, and one beam along the ground */
-.hero-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(transparent 82%, rgb(23 10 38 / .82)), radial-gradient(90% 46% at 0 46%, rgb(113 59 156 / .5), transparent 70%); }
+.hero-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(transparent 82%, rgb(23 10 38 / .82)), radial-gradient(80% 17% at 18% 53%, rgb(23 10 38 / .82) 30%, transparent), radial-gradient(90% 46% at 0 46%, rgb(113 59 156 / .5), transparent 70%); }
 .hero-light::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 96px; background: linear-gradient(to top right, rgb(72 38 95 / .9), rgb(125 55 185 / .72) 48%, #d79bff 49.7%, transparent 50.6%); }
 
 .hero-text { position: relative; padding-top: 112px; }
@@ -81,3 +81,19 @@
 
 /* On wide screens the opening uses the full width, not the reading column */
 .hero .wrap, .header-over:not(.is-stuck) .wrap { max-width: none; width: auto; margin-inline: 0; padding-inline: clamp(20px, 4.8vw, 120px); }
+
+/* A phone held sideways: photograph beside the words, everything in one view */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero { min-height: max(100svh, 330px); }
+  .hero-stage::after { display: none; }
+  .hero-photo { inset: 0 0 0 38%; -webkit-mask: linear-gradient(90deg, transparent, #000 42%); mask: linear-gradient(90deg, transparent, #000 42%); }
+  .hero-photo img { object-position: var(--x) 80%; }
+  .hero-light { background: linear-gradient(rgb(23 10 38 / .9), rgb(23 10 38 / .5) 22%, transparent 42%), linear-gradient(transparent 76%, rgb(23 10 38 / .75)); }
+  .hero-light::after { width: 46%; height: 40px; }
+  .hero-text { max-width: 62%; margin-block: auto; padding-top: 82px; }
+  .hero-eyebrow { display: none; }
+  .hero h1 { margin-top: 0; font-size: min(5.4vw, 11.5svh); }
+  .hero-intro { max-width: 23em; margin-top: 10px; font-size: .98rem; line-height: 1.4; text-shadow: 0 0 12px var(--night); }
+  .hero-cta { gap: 14px; margin-top: 10px; font-size: 1rem; } .hero-ring { width: 46px; height: 46px; }
+  .hero-foot { padding-bottom: 0; } .hero-scroll { visibility: hidden; }
+}

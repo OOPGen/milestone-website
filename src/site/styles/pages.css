@@ -111,7 +111,7 @@
 @media (min-width: 1100px) { .paper-grid { grid-template-columns: 8fr 4fr; } .paper aside { position: sticky; top: 120px; } }
 .story { padding-block: 32px var(--section); } .story-back a { display: inline-block; padding-block: 10px; font-weight: 600; text-decoration: none; } .story h1 { max-width: 17em; margin-top: 18px; font-size: clamp(2.1rem, 1.5rem + 2.7vw, 4rem); color: var(--deep); } .story > .meta { margin-block: 22px 36px; } .story > img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%; }
 .story-body { display: grid; gap: 22px; justify-items: start; max-width: 660px; margin: 44px auto 0; font-size: 1.125rem; line-height: 1.7; } .story-summary { font: 400 1.4rem/1.45 var(--serif); color: var(--purple); }
-.story-next { max-width: 660px; margin: 64px auto 0; padding-top: 24px; border-top: 1px solid var(--line); } .story-next p { color: var(--grey-dark); } .story-next .arrow { font: 400 1.4rem/1.35 var(--serif); }
+.story-next { max-width: 660px; margin: 64px auto 0; padding-top: 24px; border-top: 1px solid var(--line); } .story-next p { color: var(--grey-dark); } .story-next .arrow { display: inline; padding: 0; background: none; text-decoration: underline var(--gold) 1px; text-underline-offset: .22em; font: 400 1.4rem/1.35 var(--serif); }
 
 /* ---- Contact: the details are the headline ---- */
 .con-open { padding-block: clamp(44px, 6vw, 88px) clamp(56px, 7vw, 104px); background: var(--ivory); } .con-open h1 { color: var(--deep); }

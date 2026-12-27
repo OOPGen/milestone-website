@@ -159,3 +159,11 @@
 .header-over:not(.is-stuck) .menu-btn { border-width: 1px; border-color: rgb(255 255 255 / .6); }
 @media (min-width: 1280px) { .header-over:not(.is-stuck) .header-in { height: 104px; } .header-over:not(.is-stuck) .nav ul { gap: clamp(26px, 2.9vw, 46px); } }
 @media (prefers-reduced-motion: no-preference) { .header-over.is-stuck { animation: header-down .45s var(--ease); } @keyframes header-down { from { translate: 0 -100%; } } }
+
+/* Very narrow screens, such as a folded phone's cover */
+@media (max-width: 310px) {
+  h1, h2, .join h2, .prog-head h2, .welcome h2 { font-size: 2.15rem !important; }
+  .menu-btn { flex: none; font-size: .95rem; padding-inline: 9px; } .menu-lines { display: none; } .header .logo-type { font-size: .8em; } .header .logo img { height: 34px !important; }
+  .hero h1 { font-size: 1.62rem !important; } .hero-slides button { min-width: 34px; padding-inline: 6px; }
+  .why ul { grid-template-columns: 1fr !important; } .hero-scroll { display: none; } .hero-foot { justify-content: flex-end; }
+}

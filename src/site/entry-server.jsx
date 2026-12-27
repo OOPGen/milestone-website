@@ -29,7 +29,7 @@ function head(route) {
     const data = {
       '@context': 'https://schema.org', '@type': 'School', name: site.name, url,
       telephone: contact.phoneHref.replace('tel:', ''), image,
-      address: { '@type': 'PostalAddress', addressLocality: 'Gweru', addressCountry: 'ZW' },
+      address: { '@type': 'PostalAddress', streetAddress: '1838 Raylands', addressLocality: 'Gweru', addressCountry: 'ZW' },
     };
     tags.push(`<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`);
   }
