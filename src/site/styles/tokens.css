@@ -1,5 +1,7 @@
 @font-face { font-family: Literata; src: url(/fonts/literata.woff2) format('woff2'); font-weight: 400 650; font-display: swap; }
 @font-face { font-family: 'DM Sans'; src: url(/fonts/dm-sans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+/* Headline cut of DM Sans, basic letters only */
+@font-face { font-family: 'DM Sans Display'; src: url(/fonts/dm-sans-display.woff2) format('woff2'); font-weight: 300 700; font-display: swap; }
 
 :root {
   /* Brand */
@@ -15,6 +17,10 @@
   --lilac: #d9c6ec;       /* readable accent on purple surfaces */
   --line: #ddd5e3;
   --error: #a3213c;
+
+  --night: #170a26;       /* the purple at its darkest, behind the hero */
+  --glow: #b45cf0;        /* bright purple, on night only */
+  --gold: #e2b266;        /* warm gold, on night only */
 
   /* Type */
   --serif: Literata, Georgia, 'Times New Roman', serif;

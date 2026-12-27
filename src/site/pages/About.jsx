@@ -6,7 +6,7 @@ export default function About() {
   return (
     <>
       <section className="about-open wrap">
-        <h1>About Milestone</h1>
+        <h1>Our school</h1>
         <p className="about-lede">We are a junior school in Gweru, Zimbabwe, where young children find their feet, make their first school friends and learn that they can do more than they thought.</p>
       </section>
       <figure className="about-photo">

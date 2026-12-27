@@ -3,13 +3,14 @@ import { Cuff, Logo, LogoPanel, Button } from './ui.jsx';
 import { site, contact, social, waLink } from '../../siteConfig.js';
 
 const NAV = [
-  ['/', 'Home'], ['/about', 'About Us'], ['/academics', 'Academics'], ['/admissions', 'Admissions'],
-  ['/student-life', 'Student Life'], ['/gallery', 'Gallery'], ['/news', 'News & Events'], ['/contact', 'Contact'],
+  ['/', 'Home'], ['/about', 'Our School'], ['/academics', 'Academics'], ['/admissions', 'Admissions'],
+  ['/student-life', 'Campus Life'], ['/news', 'News & Stories'], ['/contact', 'Contact'],
 ];
+const MORE = [['/gallery', 'Gallery']]; // mobile menu and footer only
 const ADMISSIONS_MESSAGE = `Hello ${site.name}, I would like to ask about admissions.`;
 
-function NavLinks({ path }) {
-  return NAV.map(([href, label]) => {
+function NavLinks({ path, all }) {
+  return (all ? [...NAV, ...MORE] : NAV).map(([href, label]) => {
     const active = href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
     return <li key={href}><a href={href} aria-current={active ? (path === href ? 'page' : 'true') : undefined}>{label}</a></li>;
   });
@@ -18,6 +19,8 @@ function NavLinks({ path }) {
 function Header({ path }) {
   const menu = useRef(null);
   const [open, setOpen] = useState(false);
+  const over = path === '/'; // transparent over the home page photograph
+  const [stuck, setStuck] = useState(false);
   const show = () => { menu.current.showModal(); setOpen(true); };
   const hide = () => menu.current.close();
 
@@ -29,8 +32,17 @@ function Header({ path }) {
     return () => wide.removeEventListener('change', onChange);
   }, []);
 
+  // Past the photograph the header returns as a solid bar.
+  useEffect(() => {
+    const el = over && document.querySelector('.hero');
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [over]);
+
   return (
-    <header className="header">
+    <header className={`header${over ? ' header-over' : ''}${stuck ? ' is-stuck' : ''}`}>
       <div className="header-in wrap">
         <Logo />
         <nav className="nav" aria-label="Main"><ul><NavLinks path={path} /></ul></nav>
@@ -41,7 +53,7 @@ function Header({ path }) {
       </div>
       <dialog ref={menu} className="menu" aria-label="Menu" onClose={() => setOpen(false)}>
         <div className="menu-top"><Logo /><button type="button" className="menu-btn" onClick={hide}>Close</button></div>
-        <nav aria-label="Mobile"><ul onClick={e => e.target.closest('a') && hide()}><NavLinks path={path} /></ul></nav>
+        <nav aria-label="Mobile"><ul onClick={e => e.target.closest('a') && hide()}><NavLinks path={path} all /></ul></nav>
         <div className="menu-foot">
           <Button href="/admissions#enquire" kind="btn-light" onClick={hide}>Admissions enquiry</Button>
           <a href={waLink(ADMISSIONS_MESSAGE)} target="_blank" rel="noopener">WhatsApp {contact.whatsappDisplay}</a>
@@ -66,7 +78,7 @@ function Footer() {
         </div>
         <nav aria-label="Footer">
           <h2>Explore</h2>
-          <ul>{NAV.map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+          <ul>{[...NAV, ...MORE].map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
         </nav>
         <div>
           <h2>Contact</h2>

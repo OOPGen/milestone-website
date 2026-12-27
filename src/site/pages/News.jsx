@@ -7,7 +7,7 @@ export function News() {
   const posts = getPosts();
   return (
     <div className="paper wrap">
-      <header><h1>News &amp; Events</h1><p>Announcements, notices and stories from school.</p></header>
+      <header><h1>News &amp; Stories</h1><p>Announcements, notices and stories from school.</p></header>
       <div className="paper-grid">
         <div className="paper-posts">
           {posts.map((p, i) => (

@@ -168,7 +168,7 @@ const swCtx = await browser.newContext(); const off = await swCtx.newPage();
 await off.goto(B + '/'); await off.evaluate(() => navigator.serviceWorker.ready); await off.waitForTimeout(500);
 await off.goto(B + '/about', { waitUntil: 'networkidle' }); await swCtx.setOffline(true);
 await off.reload().catch(() => {});
-ok('A visited page opens offline', (await off.locator('h1').textContent().catch(() => '')) === 'About Milestone');
+ok('A visited page opens offline', (await off.locator('h1').textContent().catch(() => '')) === 'Our school');
 
 ok('No console errors', !errors.length, errors.slice(0, 3).join(' | '));
 await browser.close();

@@ -69,27 +69,6 @@
       810
     ]
   },
-  "stone-1": {
-    "width": 250,
-    "height": 320,
-    "widths": [
-      250
-    ]
-  },
-  "stone-2": {
-    "width": 260,
-    "height": 480,
-    "widths": [
-      260
-    ]
-  },
-  "stone-3": {
-    "width": 420,
-    "height": 820,
-    "widths": [
-      420
-    ]
-  },
   "row-tracksuits": {
     "width": 1180,
     "height": 580,

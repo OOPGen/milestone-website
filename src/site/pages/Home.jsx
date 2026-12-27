@@ -1,17 +1,12 @@
 import React from 'react';
-import { Photo, Cuff, Button, Arrow } from '../components/ui.jsx';
+import { Photo, Button, Arrow } from '../components/ui.jsx';
+import Hero from '../components/Hero.jsx';
 import { Events, Meta } from '../components/News.jsx';
 import { hero, intro, hopes } from '../../content/school.js';
 import { stages } from '../../content/academics.js';
 import { steps } from '../../content/admissions.js';
 import { getPosts, getEvents } from '../../content/news.js';
 import { site, contact, waLink } from '../../siteConfig.js';
-
-const STONES = [
-  ['stone-1', 'A young pupil in a grey and purple tracksuit'],
-  ['stone-2', 'A smiling pupil in the school tracksuit'],
-  ['stone-3', 'A pupil in the school’s burgundy blazer on the climbing frame'],
-];
 
 function Stage({ stage }) {
   return (
@@ -27,25 +22,7 @@ export default function Home() {
   const [lead, ...more] = getPosts();
   return (
     <>
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div className="hero-text">
-            <h1>{hero.headline.map((line, i) => <span className="line" key={line}><span style={{ '--i': i }}>{line} </span></span>)}</h1>
-            <p className="hero-intro">{hero.intro}</p>
-            <div className="hero-actions">
-              <Button href="/admissions">Admissions</Button>
-              <Arrow href="/about">Discover our school</Arrow>
-            </div>
-          </div>
-          {/* Three milestones, each taller than the last */}
-          <div className="stones">
-            {STONES.map(([name, alt], i) => (
-              <div className="stone" key={name} style={{ '--i': i }}><Photo name={name} priority sizes="(min-width: 900px) 20vw, 31vw" alt={alt} /></div>
-            ))}
-          </div>
-        </div>
-        <Cuff />
-      </section>
+      <Hero {...hero} />
 
       <section className="intro" id="about">
         <div className="wrap intro-text">
@@ -101,7 +78,7 @@ export default function Home() {
         <div className="life-text">
           <h2>Peace signs, playtime and plenty of friends</h2>
           <p>School is where children learn to share a climbing frame, wait their turn and pull a face for the camera. Those moments matter as much as the lessons.</p>
-          <Arrow href="/student-life">See student life</Arrow>
+          <Arrow href="/student-life">See campus life</Arrow>
           <Arrow href="/gallery">Open the gallery</Arrow>
         </div>
         <div className="life-strip">
@@ -131,7 +108,7 @@ export default function Home() {
 
       <section className="news" id="news-events">
         <div className="wrap">
-          <div className="news-head"><h2>News and events</h2><Arrow href="/news">All news</Arrow></div>
+          <div className="news-head"><h2>News and stories</h2><Arrow href="/news">All news</Arrow></div>
           <div className="news-grid">
             <article className="news-lead">
               <a href={`/news/${lead.slug}`}>

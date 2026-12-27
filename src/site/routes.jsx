@@ -16,12 +16,12 @@ import { site } from '../siteConfig.js';
    file, its metadata and its sitemap entry. */
 export const routes = [
   { path: '/', title: `${site.name} | Junior school in Gweru, Zimbabwe`, description: 'A welcoming junior school in Gweru, Zimbabwe, nurturing children’s potential, developing confidence and building strong foundations for learning.', page: <Home /> },
-  { path: '/about', title: 'About Us', description: 'The vision, mission, values and educational philosophy of Milestone Junior Level Up Academy in Gweru.', page: <About /> },
+  { path: '/about', title: 'Our School', description: 'The vision, mission, values and educational philosophy of Milestone Junior Level Up Academy in Gweru.', page: <About /> },
   { path: '/academics', title: 'Academics', description: 'How children learn at Milestone Junior Level Up Academy: three stages of growing up, our teaching approach and learning environment.', page: <Academics /> },
   { path: '/admissions', title: 'Admissions', description: 'How to enquire about a place at Milestone Junior Level Up Academy, what happens next, and answers to common questions from parents.', page: <Admissions /> },
-  { path: '/student-life', title: 'Student Life', description: 'Friendship, outdoor play and school uniform: everyday life for pupils at Milestone Junior Level Up Academy.', page: <StudentLife /> },
+  { path: '/student-life', title: 'Campus Life', description: 'Friendship, outdoor play and school uniform: everyday life for pupils at Milestone Junior Level Up Academy.', page: <StudentLife /> },
   { path: '/gallery', title: 'Gallery', description: 'Photographs of pupils, staff and playtime at Milestone Junior Level Up Academy.', page: <Gallery /> },
-  { path: '/news', title: 'News & Events', description: 'Announcements, notices, events and stories from Milestone Junior Level Up Academy.', page: <News /> },
+  { path: '/news', title: 'News & Stories', description: 'Announcements, notices, events and stories from Milestone Junior Level Up Academy.', page: <News /> },
   ...getPosts().map(post => ({ path: `/news/${post.slug}`, title: post.title, description: post.summary, page: <Article post={post} />, type: 'article' })),
   { path: '/contact', title: 'Contact Us', description: 'Call, WhatsApp, email or send a message to Milestone Junior Level Up Academy in Gweru, Zimbabwe.', page: <Contact /> },
   { path: '/privacy', title: 'Privacy Policy', description: 'How Milestone Junior Level Up Academy uses information sent through this website.', page: <Privacy /> },

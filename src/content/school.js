@@ -2,10 +2,22 @@
    it. Nothing here states history, results or accreditation. */
 
 export const hero = {
-  // One entry per line on large screens.
-  headline: ['Every child', 'has a future', 'worth building.'],
-  intro:
-    'At Milestone Junior Level Up Academy, we believe every child deserves an environment where curiosity grows, confidence develops and learning creates opportunities.',
+  eyebrow: ['Learn', 'Grow', 'Excel'],
+  // One list per line; each entry is [words, style].
+  headline: [
+    [['Where Little Minds']],
+    [['Grow', 'hero-grow'], ['Into']],
+    [['Great', 'hero-bold'], ['Futures.', 'hero-gold']],
+  ],
+  text: 'At Milestone Junior Academy, we nurture curiosity, build confidence and inspire young minds to achieve their dreams.',
+  cta: { label: 'Discover Our School', href: '/about' },
+  // The first photograph is the main one. `name` comes from photos.json (see
+  // scripts/optimise-photos.py); x, y and mobileX say which part stays in view.
+  photos: [
+    { name: 'pupils-jackets', x: '100%', y: '100%', mobileX: '74%', alt: 'Milestone pupils in padded school jackets and tartan skirts, waving and making peace signs' },
+    { name: 'pupils-blazers', x: '60%', y: '100%', mobileX: '62%', alt: 'Milestone pupils in burgundy blazers and school hats, posing for the camera' },
+    { name: 'pupils-tracksuits', x: '100%', y: '60%', mobileX: '55%', alt: 'Milestone pupils in grey and purple tracksuits, smiling together' },
+  ],
 };
 
 export const intro = {

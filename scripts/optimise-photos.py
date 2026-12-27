@@ -21,9 +21,6 @@ PHOTOS = {
     'team-navy':         ('staff-2.webp', None),
     'team-red':          ('staff.webp', None),
     # Closer crops for page layouts, so the gate banner does not repeat.
-    'stone-1':           ('campus-children-1.webp', (140, 300, 390, 620)),
-    'stone-2':           ('campus-hero.webp', (555, 215, 815, 695)),
-    'stone-3':           ('campus-play-2.webp', (170, 430, 590, 1250)),
     'row-tracksuits':    ('campus-hero.webp', (60, 190, 1240, 770)),
     'row-jerseys':       ('campus-children-3.webp', (0, 235, 1080, 810)),
     'row-blazers':       ('campus-play.webp', (40, 215, 960, 785)),

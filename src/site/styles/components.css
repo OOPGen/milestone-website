@@ -132,3 +132,16 @@
   border-radius: 26px 26px 2px 2px; background: var(--purple); color: var(--white); font: 600 1.5rem/1 var(--serif);
 }
 .road h3 { margin-bottom: 6px; color: var(--deep); }
+
+/* Header over the home page photograph: clear at the top, solid once past it */
+.header-over { position: absolute; inset: 0 0 auto; background: none; border-color: transparent; }
+.header-over.is-stuck { position: fixed; background: var(--ivory); border-color: var(--line); }
+.header-over:not(.is-stuck) { color: var(--white); }
+.header-over:not(.is-stuck) .header-in :is(.logo, .nav a, .menu-btn) { color: inherit; }
+.header-over:not(.is-stuck) .header-in .logo img { box-sizing: content-box; height: 44px; padding: 4px 6px; border-radius: 3px; background: var(--white); }
+.header-over:not(.is-stuck) .nav a::after { height: 2px; bottom: 22px; border: 0; background: var(--glow); }
+.header-over:not(.is-stuck) .header-cta { display: none; }
+.header-over:not(.is-stuck) .header-in :focus-visible { outline-color: var(--white); }
+.header-over:not(.is-stuck) .menu-btn { border-width: 1px; border-color: rgb(255 255 255 / .6); }
+@media (min-width: 1280px) { .header-over:not(.is-stuck) .header-in { height: 104px; } .header-over:not(.is-stuck) .nav ul { gap: clamp(26px, 2.9vw, 46px); } }
+@media (prefers-reduced-motion: no-preference) { .header-over.is-stuck { animation: header-down .45s var(--ease); } @keyframes header-down { from { translate: 0 -100%; } } }

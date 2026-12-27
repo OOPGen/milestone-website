@@ -13,7 +13,7 @@ export default function StudentLife() {
     <>
       <section className="sl-open">
         <Photo name="row-jerseys" priority sizes="(min-width: 900px) 100vw, 160vw" alt="Pupils in grey school jerseys, some making peace signs, outside the school" />
-        <div className="sl-title wrap"><h1>Student life</h1><p>Friends to sit with, games to join and somebody to tell about it when you get home.</p></div>
+        <div className="sl-title wrap"><h1>Campus life</h1><p>Friends to sit with, games to join and somebody to tell about it when you get home.</p></div>
       </section>
       <Cuff />
 
