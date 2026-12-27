@@ -120,6 +120,31 @@
       400
     ]
   },
+  "row-jackets": {
+    "width": 1080,
+    "height": 560,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "entrance": {
+    "width": 810,
+    "height": 1010,
+    "widths": [
+      480,
+      810
+    ]
+  },
+  "team-close": {
+    "width": 720,
+    "height": 750,
+    "widths": [
+      480,
+      720
+    ]
+  },
   "close-hat": {
     "width": 320,
     "height": 430,

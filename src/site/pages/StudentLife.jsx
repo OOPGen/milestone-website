@@ -46,7 +46,7 @@ export default function StudentLife() {
 
       {activities.length > 0 && (
         <section className="clubs wrap">
-          <div><h2>Activities and clubs</h2><Arrow href="/contact">Ask the school</Arrow></div>
+          <div><h2>More to try</h2><Arrow href="/contact">Ask the school</Arrow></div>
           <dl>{activities.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
         </section>
       )}

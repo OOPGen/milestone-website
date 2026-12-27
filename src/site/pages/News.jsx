@@ -28,7 +28,7 @@ export function Article({ post }) {
   const next = posts[(posts.findIndex(p => p.slug === post.slug) + 1) % posts.length];
   return (
     <article className="story wrap">
-      <p className="story-back"><a href="/news"><span aria-hidden="true">←</span> News &amp; Events</a></p>
+      <p className="story-back"><a href="/news"><span aria-hidden="true">←</span> News &amp; Stories</a></p>
       <h1>{post.title}</h1>
       <Meta post={post} />
       {post.photo && <Photo name={post.photo} priority alt="" sizes="(min-width: 900px) 70vw, 100vw" />}

@@ -1,33 +1,36 @@
-@font-face { font-family: Literata; src: url(/fonts/literata.woff2) format('woff2'); font-weight: 400 650; font-display: swap; }
+@font-face { font-family: Newsreader; src: url(/fonts/newsreader.woff2) format('woff2'); font-weight: 300 600; font-display: swap; }
 @font-face { font-family: 'DM Sans'; src: url(/fonts/dm-sans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
 /* Headline cut of DM Sans, basic letters only */
 @font-face { font-family: 'DM Sans Display'; src: url(/fonts/dm-sans-display.woff2) format('woff2'); font-weight: 300 700; font-display: swap; }
 
 :root {
   /* Brand */
-  --purple: #713b9c;
-  --deep: #48265f;
-  --soft: #a98bcb;
-  --light: #f0e9f6;
+  --purple: #56307a;       /* links and buttons: between the logo purple and deep */
+  --deep: #241333;
+  --soft: #a98bc5;
+  --light: #e8e0ec;
   --grey: #697783;        /* uniform grey: surfaces and large elements */
   --grey-dark: #505c67;   /* the same grey, darkened for text and white-on-grey */
-  --charcoal: #29252e;
-  --ivory: #f7f4f0;
+  --charcoal: #17151a;
+  --ivory: #f2ede5;
+  --paper: #faf7f2;       /* page background */
   --white: #fff;
   --lilac: #d9c6ec;       /* readable accent on purple surfaces */
-  --line: #ddd5e3;
+  --line: #d9d0cb;
   --error: #a3213c;
 
   --night: #170a26;       /* the purple at its darkest, behind the hero */
   --glow: #b45cf0;        /* bright purple, on night only */
-  --gold: #e2b266;        /* warm gold, on night only */
+  --gold: #c5a46d;        /* antique gold: lines, icons, small labels on dark */
+  --gold-ink: #7a5c2b;    /* the same gold, dark enough to read on ivory */
+  --gold-line: rgb(197 164 109 / .3);
 
   /* Type */
-  --serif: Literata, Georgia, 'Times New Roman', serif;
+  --serif: Newsreader, Georgia, 'Times New Roman', serif;
   --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --h1: clamp(2.7rem, 1.55rem + 5vw, 6.25rem);
-  --h2: clamp(2.05rem, 1.4rem + 2.8vw, 4rem);
-  --h3: clamp(1.3rem, 1.2rem + .45vw, 1.6rem);
+  --h1: clamp(3rem, 1.75rem + 5.2vw, 6.75rem);
+  --h2: clamp(2.4rem, 1.6rem + 3.2vw, 4.75rem);
+  --h3: clamp(1.45rem, 1.3rem + .6vw, 1.85rem);
   --lede: clamp(1.15rem, 1.07rem + .4vw, 1.4rem);
 
   /* Space */

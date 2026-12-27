@@ -74,15 +74,20 @@ function Footer() {
         <div className="footer-brand">
           <LogoPanel />
           <p>A welcoming junior school nurturing children’s potential, building confidence and laying strong foundations for lifelong learning.</p>
-          <Button href="/admissions" kind="btn-light">Admissions</Button>
         </div>
         <nav aria-label="Footer">
           <h2>Explore</h2>
           <ul>{[...NAV, ...MORE].map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
         </nav>
         <div>
+          <h2>Admissions</h2>
+          <ul>
+            <li><a href="/admissions#enquire">Send an enquiry</a></li>
+            <li><a href="/admissions">How to join</a></li>
+          </ul>
           <h2>Contact</h2>
           <ul>
+            <li className="footer-mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
             <li><a href={contact.phoneHref}>{contact.phoneDisplay}</a></li>
             <li><a href={waLink(ADMISSIONS_MESSAGE)} target="_blank" rel="noopener">WhatsApp {contact.whatsappDisplay}</a></li>
             <li>{contact.address}</li>

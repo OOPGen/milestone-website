@@ -25,7 +25,7 @@ export const posts = [
     category: 'Notice',
     title: 'Thinking about Milestone? Here is how to enquire',
     summary: 'Three ways to contact the school about a place, and what to tell us.',
-    photo: null,
+    photo: 'close-trio',
     published_at: null,
     body: [
       'If you are considering Milestone Junior Level Up Academy for your child, the easiest first step is a short message.',

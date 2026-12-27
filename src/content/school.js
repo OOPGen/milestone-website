@@ -35,14 +35,11 @@ export const vision =
 export const mission =
   'To nurture children’s potential, develop their confidence and build strong foundations for lifelong learning, in a welcoming place that families trust.';
 
-// Used on the homepage ("We want every child to be…").
-export const hopes = [
-  ['Curious', 'Asking why, trying things out and enjoying the discovery as much as the answer.'],
-  ['Noticed', 'Taught as an individual, with their own pace, strengths and way of seeing things.'],
-  ['Confident', 'Willing to speak up, have a go and try again when it doesn’t work first time.'],
-  ['Supported', 'Guided by patient adults who encourage effort and celebrate progress.'],
-  ['Welcome', 'Greeted warmly, along with their family, from the first visit onwards.'],
-  ['Growing', 'Learning to be kind, responsible and proud of who they are becoming.'],
+// The three cards on the home page: [name, sentence, icon].
+export const pillars = [
+  ['Learning', 'Young children understand the world by handling it, talking about it and playing in it. Ideas come first through experience, then on paper.', 'learning'],
+  ['Growth', 'Every child reaches their milestones at their own time. We build on what a child can already do, so that each new step feels possible.', 'growth'],
+  ['Excellence', 'We notice effort, celebrate progress and help every child take pride in doing a thing well, however small it is.', 'excellence'],
 ];
 
 export const values = [

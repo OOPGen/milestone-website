@@ -1,6 +1,6 @@
 import React from 'react';
 import { Photo, Button } from '../components/ui.jsx';
-import { stages, approach, environment } from '../../content/academics.js';
+import { classRange, stages, approach, environment } from '../../content/academics.js';
 
 export default function Academics() {
   return (
@@ -8,7 +8,7 @@ export default function Academics() {
       <section className="aca-open">
         <div className="wrap">
           <h1>Academics</h1>
-          <p>Children grow up quickly, and rarely in a straight line. Our teaching follows three stages, giving each child time to get comfortable at one height before reaching for the next.</p>
+          <p>We teach children from {classRange}. They grow up quickly, and rarely in a straight line, so our teaching follows three stages, giving each child time to get comfortable at one height before reaching for the next.</p>
         </div>
       </section>
 

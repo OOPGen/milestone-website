@@ -22,7 +22,7 @@
 .hero .line { display: block; width: max-content; overflow: clip; overflow-clip-margin: .16em; }
 .hero .line > span { display: block; }
 .hero-bold, .hero-grow, .hero-gold { font-weight: 600; }
-.hero-grow { color: var(--glow); } .hero-gold { color: var(--gold); }
+.hero-grow { color: var(--glow); } .hero-gold { color: #dcb474; }
 .hero-intro { max-width: 30em; margin-top: 18px; font-size: clamp(1.03rem, .96rem + .34vw, 1.3rem); line-height: 1.5; }
 
 .hero-cta { display: inline-flex; align-items: center; gap: 20px; margin-top: 22px; color: inherit; font-weight: 600; font-size: 1.05rem; text-decoration: none; }

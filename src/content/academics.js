@@ -1,8 +1,11 @@
-/* Academic information.
+/* Academic information. Class range and activities are taken from the
+   "Why choose us?" banner the school prints and hangs at its gate.
 
    LEVELS: when the school confirms its classes, fill in `levels` on each stage,
    e.g. levels: [{ name: 'Class name', ages: 'Ages x to y' }]. While the list is
    empty the website leaves the classes out. */
+
+export const classRange = 'Baby Class to Grade 2';
 
 export const stages = [
   {
@@ -41,7 +44,20 @@ export const environment = [
   ['With people', 'Familiar adults and friendly faces, so that children feel they belong.'],
 ];
 
-// List activities here once the school confirms what is running this year, e.g.
-// ['Music', 'One sentence about it.']. (The gate banner in the school's photos
-// mentions several, but it is undated, so none are published yet.)
-export const activities = [];
+// [name, sentence, icon]. Icons live in src/site/components/Icon.jsx.
+export const activities = [
+  ['Computers', 'A first, confident hello to the screen, the mouse and the keyboard.', 'computers'],
+  ['Robotics', 'Making things move, and working out why they did.', 'robotics'],
+  ['Music', 'Singing, rhythm and the pleasure of making a sound together.', 'music'],
+  ['Foreign languages', 'New words and greetings, while young ears are listening.', 'languages'],
+  ['Golf', 'A small club, a steady swing and a good deal of patience.', 'golf'],
+  ['Excursions', 'Learning that starts beyond the school gate.', 'excursions'],
+];
+
+// Shown with the activities under "Why choose Milestone" on the home page.
+export const strengths = [
+  ['Dedicated staff', 'Patient adults who stay close while children find their feet, and who are as pleased as anyone when they do.', 'staff'],
+  ...activities,
+  ['Healthy meals', 'Good food, eaten together, so that children have energy to learn.', 'meals'],
+  ['Potty training', 'Patient, unhurried help for our youngest children.', 'care'],
+];

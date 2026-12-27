@@ -27,6 +27,9 @@ PHOTOS = {
     'close-jerseys':     ('campus-children-2.webp', (90, 270, 720, 690)),
     'close-tartan':      ('campus-children-1.webp', (380, 260, 900, 780)),
     'close-trio':        ('campus-hero.webp', (90, 215, 490, 467)),
+    'row-jackets':       ('campus-children-1.webp', (0, 250, 1080, 810)),
+    'entrance':          ('staff.webp', (0, 0, 810, 1010)),
+    'team-close':        ('staff-2.webp', (0, 330, 720, 1080)),
     'close-hat':         ('campus-children-3.webp', (400, 330, 720, 760)),
     'close-team':        ('staff.webp', (110, 370, 770, 860)),
 }

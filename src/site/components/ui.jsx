@@ -24,6 +24,9 @@ export const Button = ({ href, kind = '', children, ...rest }) => (
   <a className={`btn ${kind}`} href={href} {...rest}><span>{children}</span></a>
 );
 
+/** Small gold-ruled line above a section heading. */
+export const Label = ({ children }) => <p className="label">{children}</p>;
+
 export const Arrow = ({ href, children, ...rest }) => (
   <a className="arrow" href={href} {...rest}>{children} <span aria-hidden="true">→</span></a>
 );
