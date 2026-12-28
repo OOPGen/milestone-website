@@ -36,6 +36,7 @@ function apply() {
     root.classList.add('theme-fade');
     const fade = document.startViewTransition(paint);
     fade.ready.catch(() => {});
+    setTimeout(paint, 300); // a slow phone must not wait for the effect
     fade.finished.catch(() => {}).finally(() => root.classList.remove('theme-fade'));
   }
   listeners.forEach(tell => tell());
