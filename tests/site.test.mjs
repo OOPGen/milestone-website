@@ -170,6 +170,66 @@ await off.goto(B + '/about', { waitUntil: 'networkidle' }); await swCtx.setOffli
 await off.reload().catch(() => {});
 ok('A visited page opens offline', (await off.locator('h1').textContent().catch(() => '')) === 'Our school');
 
+/* ---------- light and dark ---------- */
+const BG = { light: 'rgb(245, 240, 250)', dark: 'rgb(23, 16, 32)' };
+const look = p => p.evaluate(() => ({ theme: document.documentElement.dataset.theme, bg: getComputedStyle(document.body).backgroundColor, bar: document.querySelector('meta[name=theme-color]').content, saved: localStorage.getItem('theme') }));
+const is = (s, theme, saved) => s.theme === theme && s.bg === BG[theme] && s.saved === saved;
+for (const device of ['light', 'dark']) {
+  const c = await browser.newContext({ colorScheme: device, viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+  const p = watch(await c.newPage());
+  await p.goto(B + '/', { waitUntil: 'networkidle' });
+  ok(`First visit follows a ${device} device`, is(await look(p), device, null));
+  const other = device === 'light' ? 'dark' : 'light';
+  await p.locator('.header .theme-btn').click();
+  const box = p.locator('.header .theme-pop');
+  ok('The header button offers Light, Dark and System default', (await box.getByRole('button').allTextContents()).join() === 'Light,Dark,System default');
+  ok('The current choice is marked', await box.getByRole('button', { name: 'System default' }).getAttribute('aria-pressed') === 'true');
+  await box.getByRole('button', { name: other === 'dark' ? 'Dark' : 'Light' }).click();
+  await p.waitForFunction(t => document.documentElement.dataset.theme === t, other);
+  ok(`Choosing ${other} applies and is saved`, is(await look(p), other, other));
+  const wrong = [];
+  for (const path of PAGES) { await p.goto(B + path, { waitUntil: 'domcontentloaded' }); if (!is(await look(p), other, other)) wrong.push(path); }
+  ok(`${other} stays on every page`, !wrong.length, wrong.join());
+  // the theme must be set before anything can be painted: with the app's script blocked it still is
+  await p.route('**/assets/*.js', r => r.abort());
+  const seen = errors.length; await p.goto(B + '/about'); errors.length = seen;
+  ok('No flash: the theme is set before the app loads', (await look(p)).theme === other);
+  await p.unroute('**/assets/*.js'); await p.goto(B + '/', { waitUntil: 'networkidle' });
+  const dock = p.locator('.dock');
+  await dock.getByRole('button', { name: 'Change colour theme' }).click();
+  await dock.getByRole('button', { name: 'System default' }).click();
+  await p.waitForFunction(t => document.documentElement.dataset.theme === t, device);
+  ok('System default follows the device again', is(await look(p), device, null));
+  await p.emulateMedia({ colorScheme: other });
+  await p.waitForFunction(t => document.documentElement.dataset.theme === t, other);
+  ok('A change on the device is followed at once', (await look(p)).theme === other);
+  await dock.getByRole('button', { name: 'Change colour theme' }).click();
+  await p.keyboard.press('Escape');
+  ok('Escape closes the choices', await p.locator('.theme-pop').count() === 0);
+  await c.close();
+}
+{
+  const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+  const p = watch(await c.newPage()), tab = watch(await c.newPage());
+  await p.goto(B + '/contact', { waitUntil: 'networkidle' }); await tab.goto(B + '/about', { waitUntil: 'networkidle' });
+  await p.bringToFront();
+  await p.getByRole('button', { name: 'Menu' }).click();
+  await p.locator('.menu').getByRole('button', { name: 'Dark' }).click();
+  await p.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+  ok('The phone menu changes the theme', is(await look(p), 'dark', 'dark'));
+  await tab.waitForFunction(() => document.documentElement.dataset.theme === 'dark', null, { timeout: 3000 }).catch(() => {});
+  ok('Other open tabs change too', (await look(tab)).theme === 'dark');
+  await p.getByRole('button', { name: 'Close' }).click();
+  ok('The floating WhatsApp button opens the school number', (await p.locator('.dock-wa').getAttribute('href')).includes(NUMBER));
+  await p.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await p.waitForFunction(() => document.querySelector('.dock').style.getPropertyValue('--read') > 0.98);
+  ok('The scroll ring is full at the bottom', true);
+  await p.getByRole('button', { name: 'Back to the top' }).click();
+  await p.waitForFunction(() => scrollY === 0);
+  ok('The scroll button returns to the top', true);
+  await c.close();
+}
+
 ok('No console errors', !errors.length, errors.slice(0, 3).join(' | '));
 await browser.close();
 console.log(failed ? `\n${failed} FAILED` : '\nAll passed');

@@ -42,7 +42,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="pillars dark">
+      <section className="pillars">
         <div className="wrap">
           <div className="pillars-head"><Label>Our educational philosophy</Label><h2>Small steps, taken well</h2></div>
           <ul>{pillars.map(([name, text, icon]) => <li className="card" key={name}><Icon name={icon} /><h3>{name}</h3><p>{text}</p></li>)}</ul>

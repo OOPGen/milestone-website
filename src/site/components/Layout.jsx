@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Dock from './Dock.jsx';
+import { ThemeButton, ThemeChoices } from './Theme.jsx';
 import { Cuff, Logo, LogoPanel, Button } from './ui.jsx';
 import { site, contact, social, waLink } from '../../siteConfig.js';
 
@@ -47,6 +49,7 @@ function Header({ path }) {
         <Logo />
         <nav className="nav" aria-label="Main"><ul><NavLinks path={path} /></ul></nav>
         <Button href="/admissions#enquire" kind="btn-small header-cta">Admissions enquiry</Button>
+        <ThemeButton className="header-theme" />
         <button type="button" className="menu-btn" aria-haspopup="dialog" aria-expanded={open} onClick={show}>
           Menu<span className="menu-lines" aria-hidden="true" />
         </button>
@@ -54,6 +57,7 @@ function Header({ path }) {
       <dialog ref={menu} className="menu" aria-label="Menu" onClose={() => setOpen(false)}>
         <div className="menu-top"><Logo /><button type="button" className="menu-btn" onClick={hide}>Close</button></div>
         <nav aria-label="Mobile"><ul onClick={e => e.target.closest('a') && hide()}><NavLinks path={path} all /></ul></nav>
+        <div className="menu-theme"><ThemeChoices /></div>
         <div className="menu-foot">
           <Button href="/admissions#enquire" kind="btn-light" onClick={hide}>Admissions enquiry</Button>
           <a href={waLink(ADMISSIONS_MESSAGE)} target="_blank" rel="noopener">WhatsApp {contact.whatsappDisplay}</a>
@@ -116,6 +120,7 @@ export default function Layout({ path, children }) {
       <Header path={path} />
       <main id="main" tabIndex={-1}>{children}</main>
       <Footer />
+      <Dock message={ADMISSIONS_MESSAGE} />
     </>
   );
 }

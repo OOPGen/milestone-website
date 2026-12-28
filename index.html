@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--head-->
 <meta name="theme-color" content="#241333">
-<meta name="color-scheme" content="only light">
+<script>
+// Before the first paint: the saved theme, or the device's. See src/site/theme.js.
+(function (d) {
+  var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  d.documentElement.dataset.theme = t;
+  if (t === 'dark') d.querySelector('meta[name=theme-color]').content = '#171020';
+})(document);
+</script>
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/app-icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">

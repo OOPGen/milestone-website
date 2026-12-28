@@ -3,30 +3,104 @@
 /* Headline cut of DM Sans, basic letters only */
 @font-face { font-family: 'DM Sans Display'; src: url(/fonts/dm-sans-display.woff2) format('woff2'); font-weight: 300 700; font-display: swap; }
 
+/* ---- Colour ----
+   Components use the theme tokens (--bg, --surface, --text ...), never a raw
+   colour. Light and dark are two separate designs, so a token may do a very
+   different job in each. Hero, menu and lightbox are night in both. */
 :root {
-  /* Brand */
-  --purple: #56307a;       /* links and buttons: between the logo purple and deep */
-  --deep: #241038;
-  /* The hero's own light: violet glowing up out of night. Every dark section uses it. */
-  --dusk: radial-gradient(75% 60% at 0 100%, rgb(125 55 185 / .5), transparent), radial-gradient(60% 55% at 100% 0, rgb(113 59 156 / .34), transparent), #1d0c30;
-  --soft: #a98bc5;
-  --light: #e8def2;
-  --grey: #697783;        /* uniform grey: surfaces and large elements */
-  --grey-dark: #505c67;   /* the same grey, darkened for text and white-on-grey */
-  --charcoal: #17151a;
-  --ivory: #f3edf9;
-  --paper: #fcfaff;       /* page background */
+  /* Constant in both themes */
   --white: #fff;
-  --lilac: #d9c6ec;       /* readable accent on purple surfaces */
-  --line: #dad0e4;
-  --error: #a3213c;
-
-  --night: #170a26;       /* the purple at its darkest, behind the hero */
-  --glow: #b45cf0;        /* bright purple, on night only */
-  --gold: #dcb474;        /* the hero gold: lines, icons, small labels on dark */
-  --gold-ink: #7a5c2b;    /* the same gold, dark enough to read on ivory */
+  --deep: #241333;
+  --night: #170a26;       /* behind the hero */
+  --glow: #b45cf0;        /* bright purple, hero only */
+  --lilac: #d9c6ec;
+  --gold: #dcb474;
   --gold-line: rgb(220 180 116 / .32);
 
+  /* Light: purple ink on soft lilac */
+  color-scheme: only light;
+  --bg: #f5f0fa;
+  --surface: #e9ddf5;
+  --text: #241333;
+  --heading: #241333;
+  --text-2: #51435d;
+  --brand: #54258a;
+  --border: #dccceb;
+  --border-strong: #b79fd0;
+  --accent: #76561f;      /* gold, dark enough to read on lilac */
+  --icon: #54258a;
+  --error: #a3213c;
+
+  --card: #fcfaff;
+  --card-border: #dccceb;
+  --card-hover: #fff;
+  --field: #fff;
+  --field-border: #82738f;
+  --btn: #54258a;
+  --btn-ink: #fff;
+  --btn-hover: #3c1866;
+  --btn-stripe: var(--gold);
+  --badge: #54258a;
+  --float: #fcfaff;
+  --shadow: 0 6px 22px rgb(36 19 51 / .16);
+
+  --why-bg: #54258a;
+  --why-lead: #401a6c;
+  --why-card: rgb(255 255 255 / .07);
+  --words-bg: #d9c6ec;
+  --words-ink: #54258a;
+  --feature-bg: linear-gradient(155deg, #54258a, #381760);
+  --join-bg: linear-gradient(160deg, #3b1c5e, #241333 62%);
+  --footer-bg: #241333;
+}
+
+/* Dark: lavender light on deep purple */
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #171020;
+  --surface: #291b38;
+  --text: #f5f0fa;
+  --heading: #f5f0fa;
+  --text-2: #d0c4da;
+  --brand: #a879d0;
+  --border: #443451;
+  --border-strong: #6b5480;
+  --accent: #dcb474;
+  --icon: #dcb474;
+  --error: #ff9db0;
+
+  --card: #291b38;
+  --card-border: #443451;
+  --card-hover: #322244;
+  --field: #1e1429;
+  --field-border: #8a749e;
+  --btn: #a879d0;
+  --btn-ink: #171020;
+  --btn-hover: #c09be0;
+  --btn-stripe: #171020;
+  --badge: #3d2754;
+  --float: #291b38;
+  --shadow: 0 6px 22px rgb(10 5 16 / .5);
+
+  --why-bg: #291b38;
+  --why-lead: #432b5c;
+  --why-card: #1e1429;
+  --words-bg: #1e1429;
+  --words-ink: #a879d0;
+  --feature-bg: linear-gradient(155deg, #432b5c, #291b38);
+  --join-bg: linear-gradient(160deg, #4d2f6c, #2b1b3b 62%);
+  --footer-bg: #1e1429;
+}
+
+/* Purple sections keep light text in both themes */
+.dark, .footer, .menu, .lightbox, .facing-mission, .adm-open, .aca-open, .outside {
+  --text: #f5f0fa; --heading: #f5f0fa; --text-2: #d8cde2; --brand: #f5f0fa;
+  --accent: var(--gold); --icon: var(--gold); --border: rgb(245 240 250 / .2);
+  --card-border: var(--gold-line);
+  color: var(--text);
+}
+
+:root {
   /* Type */
   --serif: Newsreader, Georgia, 'Times New Roman', serif;
   --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;

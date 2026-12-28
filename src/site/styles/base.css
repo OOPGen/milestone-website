@@ -1,38 +1,41 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { color-scheme: only light; scroll-behavior: smooth; scroll-padding-top: 104px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--charcoal); font: 400 1.0625rem/1.65 var(--sans); overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 104px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.65 var(--sans); overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
 h1 { font-size: var(--h1); line-height: 1; letter-spacing: -.03em; }
-h2 { font-size: var(--h2); line-height: 1.04; letter-spacing: -.024em; color: var(--deep); }
+h2 { font-size: var(--h2); line-height: 1.04; letter-spacing: -.024em; color: var(--heading); }
 h3 { font-size: var(--h3); line-height: 1.22; letter-spacing: -.01em; }
 p { text-wrap: pretty; }
-img { display: block; width: 100%; height: auto; background: var(--light); }
-a { color: var(--purple); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+img { display: block; width: 100%; height: auto; background: var(--surface); }
+a { color: var(--brand); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 address { font-style: normal; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
-:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 main:focus { outline: none; }
-::selection { background: var(--lilac); color: var(--charcoal); }
+::selection { background: var(--lilac); color: var(--deep); }
 [hidden] { display: none !important; }
 
 .wrap { padding-inline: var(--edge); }
 .sr, .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: fixed; left: 16px; top: -80px; z-index: 50; padding: 12px 20px; background: var(--white); border: 2px solid var(--purple); }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 50; padding: 12px 20px; background: var(--field); border: 2px solid var(--brand); }
 .skip:focus { top: 12px; }
 
-/* Dark surfaces */
-.footer, .menu, .dark, .facing-mission, .adm-open, .lightbox { color: var(--white); }
-:is(.footer, .menu, .dark, .facing-mission, .adm-open) :is(h1, h2, a:not(.btn)) { color: inherit; }
-:is(.footer, .menu, .dark, .facing-mission, .adm-open, .lightbox) :focus-visible { outline-color: var(--white); }
+/* Links on purple sections. Their colours are set in tokens.css. */
+:is(.footer, .menu, .dark, .facing-mission, .adm-open, .outside) :is(h1, h2, a:not(.btn)) { color: inherit; }
+
+/* Changing theme: one quiet cross-fade of the whole page */
+.theme-fade { view-transition-name: root; }
+.theme-fade .header { view-transition-name: none; }
 
 /* Motion. Scroll reveals are CSS only: where unsupported, content just shows. */
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+  .theme-fade::view-transition-old(root), .theme-fade::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease; }
   @keyframes rise { from { opacity: 0; translate: 0 28px; } }
   @keyframes unveil { from { clip-path: inset(0 0 22% 0); } }
   @supports (animation-timeline: view()) {

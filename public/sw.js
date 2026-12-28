@@ -6,7 +6,7 @@
 
    Change VERSION to discard everything cached by an earlier release. (This
    also clears the cache-first copy of the previous website.) */
-const VERSION = 'milestone-v4';
+const VERSION = 'milestone-v5';
 const PAGES = /^\/(about|academics|admissions|student-life|gallery|news(\/[\w-]+)?|contact|privacy|terms)?$/;
 const ASSETS = /^\/(assets|img|fonts)\//;
 
