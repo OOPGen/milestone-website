@@ -54,8 +54,8 @@
   /* ---- From page to page: a purple curtain ----
      The old page dims as it is covered from below; the new one is uncovered in
      the same upward sweep. The next page loads behind the old one, so the
-     curtain never adds a wait of its own. */
-  @view-transition { navigation: auto; }
+     curtain never adds a wait of its own. index.html switches this on, so it
+     is known before this file arrives. */
   .leaving :is(main, .footer) { opacity: .6; transition: opacity .3s; }
   :root:not(.theme-fade)::view-transition { background: var(--curtain); }
   :root:not(.theme-fade)::view-transition-image-pair(root) { isolation: auto; }

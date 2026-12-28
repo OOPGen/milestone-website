@@ -249,6 +249,13 @@ for (const device of ['light', 'dark']) {
   ok('Every reveal finishes and cleans up after itself', !stuck.length, stuck.join());
   ok('Motion never shifts the layout', await p.evaluate(() => window.shift) < 0.01, await p.evaluate(() => window.shift));
 
+  await p.reload({ waitUntil: 'networkidle' });
+  await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await p.waitForTimeout(300);
+  await p.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await p.waitForFunction(() => !document.querySelector('[data-rv]'), null, { timeout: 4000 }).catch(() => {});
+  ok('A jump down the page leaves nothing hidden behind', await p.evaluate(() => !document.querySelector('[data-rv]')));
+
   await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await p.locator('.header-in > .menu-btn').click();
   const big = p.locator('dialog.menu'); await p.waitForTimeout(1300);

@@ -42,7 +42,7 @@ function reveal() {
     if (!waiting.size) stop();
   };
   const observer = new IntersectionObserver(
-    seen => show(seen.filter(s => s.isIntersecting).map(s => s.target)), { rootMargin: '0px 0px -7% 0px' });
+    seen => show(seen.filter(s => s.isIntersecting).map(s => s.target)), { rootMargin: '99999px 0px -7% 0px' }); // whatever a quick scroll has already passed counts too
 
   // the keyboard can arrive before the scroll does
   const onFocus = e => { const el = e.target.closest?.('[data-rv]:not([data-in])'); if (el) show([el]); };

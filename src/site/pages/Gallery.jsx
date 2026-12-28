@@ -35,7 +35,7 @@ export default function Gallery() {
         {shown.map((g, i) => (
           <li key={g.photo}>
             <button type="button" onClick={() => setIndex(i)} aria-label={`Enlarge: ${g.alt}`}>
-              <Photo name={g.photo} alt="" priority={i === 0} later={i > 1} sizes="(min-width: 1000px) 32vw, (min-width: 600px) 46vw, 92vw" />
+              <Photo name={g.photo} alt="" priority={i === 0} later={i > 1} sizes="(min-width: 1000px) 32vw, (min-width: 600px) 46vw, 60vw" />
             </button>
             <p>{g.caption}</p>
           </li>
