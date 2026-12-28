@@ -230,6 +230,33 @@ for (const device of ['light', 'dark']) {
   await c.close();
 }
 
+{
+  // floating buttons, the header and the photo viewer on awkward screens
+  const wrong = [];
+  await Promise.all([[280, 653], [320, 568], [360, 640], [360, 740], [390, 844], [667, 375], [717, 512], [768, 1024], [1024, 768]].map(async ([width, height]) => {
+    const c = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, reducedMotion: 'reduce', serviceWorkers: 'block' });
+    const p = watch(await c.newPage());
+    await p.goto(B + '/', { waitUntil: 'networkidle' });
+    const at = `${width}x${height}`;
+    wrong.push(...await p.evaluate(at => {
+      const box = e => e.getBoundingClientRect(), shown = q => [...document.querySelectorAll(q)].filter(e => e.checkVisibility({ visibilityProperty: true }));
+      const out = shown('.dock .theme-btn, .dock-wa').flatMap(d => shown('.hero a, .hero button, .header-in a, .header-in button').filter(e => {
+        const a = box(d), b = box(e); return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      })).map(e => `${at} covered: ${e.textContent}`);
+      const icon = shown('.header-theme')[0], menu = shown('.header-in > .menu-btn')[0];
+      if (icon && box(menu).left - box(icon).right > 40) out.push(`${at} theme icon adrift`);
+      return out;
+    }, at));
+    await p.goto(B + '/gallery', { waitUntil: 'networkidle' });
+    if (await p.locator('.header-cta').isVisible() && (await p.locator('.header-cta span').boundingBox()).height > 30) wrong.push(`${at} header button wraps`);
+    await p.locator('.gal button').first().click();
+    const rows = await p.locator('.lightbox-bar button').evaluateAll(b => new Set(b.map(e => Math.round(e.getBoundingClientRect().top))).size);
+    if (rows !== 1) wrong.push(`${at} photo buttons on ${rows} lines`);
+    await c.close();
+  }));
+  ok('Nothing is covered, cramped or adrift on awkward screens', !wrong.length, wrong.join('; '));
+}
+
 ok('No console errors', !errors.length, errors.slice(0, 3).join(' | '));
 await browser.close();
 console.log(failed ? `\n${failed} FAILED` : '\nAll passed');

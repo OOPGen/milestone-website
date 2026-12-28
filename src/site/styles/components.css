@@ -56,9 +56,9 @@
 .nav a:hover::after, .nav a[aria-current]::after { scale: 1 1; }
 .nav a[aria-current] { color: var(--brand); }
 .menu-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; border: 1.5px solid currentcolor; border-radius: 2px; background: none; color: var(--heading); font-weight: 500; }
-.menu-lines { width: 20px; height: 8px; border-block: 2.5px solid currentcolor; }
+.menu-lines { flex: none; width: 20px; height: 8px; border-block: 2.5px solid currentcolor; }
 .header-cta { display: none; }
-@media (min-width: 620px) { .header-cta { display: inline-flex; margin-left: auto; } }
+@media (min-width: 720px) { .header-cta { display: inline-flex; margin-left: auto; } }
 @media (max-width: 399px) {
   .header-in, .menu-top { gap: 10px; } .logo { gap: 8px; } .logo img { height: 44px; } .menu-btn { padding-inline: 12px; }
   .logo-type b { font-size: 1.02rem; } .logo-type span { font-size: .8rem; }
@@ -172,6 +172,9 @@
 .theme-choices [aria-pressed=true] { background: var(--btn); color: var(--btn-ink); }
 [data-theme=dark] .theme-pop button:hover:not([aria-pressed=true]) { background: #3d2a50; }
 @media (min-width: 620px) { .header-theme { display: block; } .header-in { gap: 14px; } }
+/* no enquiry button beside it: keep it next to Menu */
+@media (max-width: 719px) { .header-theme { margin-left: auto; } }
+@media (max-width: 1279px) { .header-over:not(.is-stuck) .header-theme { margin-left: auto; } }
 @media (min-width: 1280px) { .header-theme { margin-inline: -6px -8px; } }
 @media (hover: hover) { .header:not(.header-over:not(.is-stuck)) .theme-btn:hover { background: var(--surface); } }
 .header-over:not(.is-stuck) .theme-btn { color: inherit; }
@@ -197,6 +200,8 @@
 .dock .theme-pop { right: calc(100% + 12px); bottom: 0; }
 /* clear of the photograph buttons while the opening is on screen */
 body:has(.hero) .dock:not([data-scrolled]) { translate: 0 -64px; }
+/* on short phones those buttons are below the fold, and the main link is here instead */
+@media (max-height: 640px) and (orientation: portrait) { .dock { gap: 5px; bottom: max(8px, env(safe-area-inset-bottom)); } body:has(.hero) .dock:not([data-scrolled]) { translate: none; } }
 .footer-end { padding-right: 60px; }
 @media (min-width: 1200px) { .dock { right: 16px; bottom: 24px; } }
 /* out of the way of the keyboard */
