@@ -51,6 +51,7 @@ export default function prerender() {
         fs.writeFileSync(file, text);
       };
       for (const p of [...app.paths, '/404']) write(p === '/' ? 'index.html' : `${p.slice(1)}.html`, fill(template, app.render(p)));
+      write('shell.html', template); // the Worker fills this in with content from Sanity
       write('sitemap.xml', app.sitemap());
       write('robots.txt', app.robots());
       console.log(`✓ prerendered ${app.paths.length} pages`);

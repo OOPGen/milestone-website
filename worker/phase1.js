@@ -43,6 +43,9 @@ const MAX = { name: 120, email: 200, phone: 40, grade: 60, message: 4000, note: 
 
 const EMAIL_RE = /^[^\s@,;:<>()[\]\\]+@[^\s@.,;:<>()[\]\\]+(\.[^\s@.,;:<>()[\]\\]+)+$/;
 
+import { admin } from './cms/admin.js';
+import { isContentPage, page } from './cms/public.js';
+
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -278,7 +281,7 @@ const BLOCKED_PAGES = new Set([
   '/parent', '/parent.html', '/parent.js', '/parent.css',
   '/login', '/login.html', '/login.js',
   '/accept-invitation', '/accept-invitation.html', '/accept-invitation.js',
-  '/apiClient.js',
+  '/apiClient.js', '/shell', '/shell.html',
 ]);
 
 function notFoundPage() {
@@ -300,6 +303,8 @@ export default {
     try {
       if (path === '/api/enquiry') return handleEnquiry(request, env);
 
+      if (path.startsWith('/api/admin/')) return admin(request, env, path);
+
       if (path === '/api/health') {
         return json({
           ok: true,
@@ -314,6 +319,8 @@ export default {
       if (BLOCKED_PAGES.has(path)) return notFoundPage();
 
       if (path.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404);
+
+      if (isContentPage(path)) return await page(request, env, path);
 
       return env.ASSETS.fetch(request);
     } catch (err) {

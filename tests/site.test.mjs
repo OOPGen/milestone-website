@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 const B = process.env.SITE_BASE || 'http://127.0.0.1:4195';
-const PAGES = ['/', '/about', '/academics', '/admissions', '/student-life', '/gallery', '/news', '/news/new-website', '/news/how-to-enquire', '/news/the-milestone-uniform', '/contact', '/privacy', '/terms'];
+const PAGES = ['/', '/about', '/academics', '/admissions', '/student-life', '/gallery', '/calendar', '/news', '/news/new-website', '/news/how-to-enquire', '/news/the-milestone-uniform', '/contact', '/privacy', '/terms'];
 let failed = 0;
 const ok = (name, pass, detail = '') => { if (!pass) failed++; console.log(`${pass ? '  +' : '  ✗ FAIL'} ${name}${pass || !detail ? '' : ` (${detail})`}`); };
 const get = p => fetch(B + p, { redirect: 'manual' });
@@ -98,7 +98,7 @@ await phone.goto(B + '/', { waitUntil: 'networkidle' });
 await phone.getByRole('button', { name: 'Menu' }).click();
 const menu = phone.locator('dialog.menu');
 ok('Menu opens', await menu.isVisible());
-ok('Menu shows all pages', await menu.locator('nav a').count() === 8);
+ok('Menu shows all pages', await menu.locator('nav a').count() === 9);
 await phone.keyboard.press('Escape');
 await menu.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
 ok('Escape closes the menu', !(await menu.evaluate(d => d.open)));

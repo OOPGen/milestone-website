@@ -6,8 +6,8 @@
 
    Change VERSION to discard everything cached by an earlier release. (This
    also clears the cache-first copy of the previous website.) */
-const VERSION = 'milestone-v6';
-const PAGES = /^\/(about|academics|admissions|student-life|gallery|news(\/[\w-]+)?|contact|privacy|terms)?$/;
+const VERSION = 'milestone-v7';
+const PAGES = /^\/(about|academics|admissions|student-life|gallery|calendar|news(\/[\w-]+)?|contact|privacy|terms)?$/;
 const ASSETS = /^\/(assets|img|fonts)\//;
 
 self.addEventListener('install', e => e.waitUntil(

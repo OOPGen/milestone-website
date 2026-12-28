@@ -190,3 +190,4 @@ body:has(.hero) .dock:not([data-scrolled]) { translate: 0 -64px; }
   .hero h1 { font-size: 1.62rem !important; } .hero .hero-slides button { min-width: 34px; padding-inline: 6px; }
   .why ul { grid-template-columns: 1fr !important; } .hero .hero-scroll { display: none; } .hero .hero-foot { justify-content: flex-end; }
 }
+.staff-link { margin-left: 22px; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; } .staff-link:hover { text-decoration-thickness: 2px; }

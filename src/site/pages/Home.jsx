@@ -2,11 +2,12 @@ import React from 'react';
 import { Photo, Button, Arrow, Label } from '../components/ui.jsx';
 import Hero from '../components/Hero.jsx';
 import Icon from '../components/Icon.jsx';
-import { Events, Meta } from '../components/News.jsx';
+import { Events, EventsHeading, Meta } from '../components/News.jsx';
 import { hero, intro, pillars, values } from '../../content/school.js';
 import { classRange, stages, strengths } from '../../content/academics.js';
 import { steps } from '../../content/admissions.js';
-import { getPosts, getEvents } from '../../content/news.js';
+import { useSite } from '../content.js';
+import { Add, Tools } from '../components/Staff.jsx';
 import { site, contact, waLink } from '../../siteConfig.js';
 
 const STAGE_PHOTOS = [
@@ -25,7 +26,7 @@ const LIFE = [
 ];
 
 export default function Home() {
-  const posts = getPosts();
+  const { posts } = useSite().content;
   return (
     <>
       <Hero {...hero} />
@@ -109,7 +110,7 @@ export default function Home() {
 
       <section className="news" id="news-events">
         <div className="wrap">
-          <div className="news-head"><h2>News and stories</h2><Arrow href="/news">All stories</Arrow></div>
+          <div className="news-head"><h2>News and stories</h2><Arrow href="/news">All stories</Arrow><Add type="post" /></div>
           <div className="news-grid">
             {posts.slice(0, 3).map((p, i) => (
               <article key={p.slug}>
@@ -119,10 +120,11 @@ export default function Home() {
                 </a>
                 <p>{p.summary}</p>
                 <Meta post={p} />
+                <Tools of={p} type="post" />
               </article>
             ))}
           </div>
-          <div className="news-events"><h3>{getEvents().length ? 'Coming up' : 'Term dates'}</h3><Events /></div>
+          <div className="news-events"><EventsHeading as="h3" /><Events /></div>
         </div>
       </section>
     </>

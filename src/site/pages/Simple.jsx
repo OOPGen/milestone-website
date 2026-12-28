@@ -12,6 +12,8 @@ export const Privacy = () => (
     <p>Our forms ask for a parent or guardian’s name. The admissions form also asks for your child’s first name and their age or class.</p>
     <h2>How your message reaches us</h2>
     <p>Our forms open WhatsApp with your message written for you. It reaches the school only when you press send, and the school will then see your WhatsApp number. This website does not receive or keep a copy. WhatsApp’s own terms and privacy policy apply.</p>
+    <h2>News, dates and photographs</h2>
+    <p>The school may keep its news, calendar dates and photographs with a storage service called Sanity. Your browser may load photographs from there. Staff who sign in to edit this website receive a cookie that keeps them signed in for up to eight hours. Visitors do not.</p>
     <h2>How we protect information</h2>
     <p>Access to admissions, messages and documents should be limited to authorised school administrators. We do not sell personal information.</p>
     <h2>Contact</h2>

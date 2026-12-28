@@ -2,13 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import Dock from './Dock.jsx';
 import { ThemeButton, ThemeChoices } from './Theme.jsx';
 import { Cuff, Logo, LogoPanel, Button } from './ui.jsx';
+import { useSite } from '../content.js';
 import { site, contact, social, waLink } from '../../siteConfig.js';
 
 const NAV = [
   ['/', 'Home'], ['/about', 'Our School'], ['/academics', 'Academics'], ['/admissions', 'Admissions'],
   ['/student-life', 'Campus Life'], ['/news', 'News & Stories'], ['/contact', 'Contact'],
 ];
-const MORE = [['/gallery', 'Gallery']]; // full menu and footer only
+const MORE = [['/gallery', 'Gallery'], ['/calendar', 'Calendar']]; // full menu and footer only
 const ADMISSIONS_MESSAGE = `Hello ${site.name}, I would like to ask about admissions.`;
 
 function NavLinks({ path, all }) {
@@ -91,6 +92,9 @@ function Header({ path }) {
 }
 
 function Footer() {
+  const { signedIn, openStaff } = useSite();
+  const [ready, setReady] = useState(false); // works only once React is running
+  useEffect(() => setReady(true), []);
   return (
     <footer className="footer">
       <Cuff />
@@ -128,7 +132,7 @@ function Footer() {
       </div>
       <div className="wrap footer-end">
         <p suppressHydrationWarning>© {new Date().getFullYear()} {site.name}</p>
-        <p><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p>
+        <p><a href="/privacy">Privacy</a><a href="/terms">Terms</a>{!signedIn && <button type="button" className="staff-link" disabled={!ready} onClick={openStaff}>Staff sign in</button>}</p>
       </div>
     </footer>
   );

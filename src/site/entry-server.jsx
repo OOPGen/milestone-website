@@ -1,6 +1,7 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import { App, findRoute, routes } from './routes.jsx';
+import { App, allRoutes, findRoute } from './routes.jsx';
+import { startingContent } from '../content/cms.js';
 import { site, contact } from '../siteConfig.js';
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -36,15 +37,17 @@ function head(route) {
   return tags.filter(Boolean).join('\n');
 }
 
-export const paths = routes.map(r => r.path);
-export const isRoute = p => !findRoute(p).hidden;
+const start = startingContent();
+export const paths = allRoutes(start).map(r => r.path);
+export const isRoute = p => !findRoute(p, start).hidden;
 
-export function render(path) {
-  return { head: head(findRoute(path)), html: renderToString(<App path={path} />) };
+export function render(path, content = start) {
+  const route = findRoute(path, content);
+  return { head: head(route), html: renderToString(<App path={path} content={content} />), status: route.hidden ? 404 : 200 };
 }
 
-export const sitemap = () =>
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p => `  <url><loc>${site.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`;
+export const sitemap = (content = start) =>
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allRoutes(content).map(r => r.path).map(p => `  <url><loc>${site.url}${p}</loc></url>`).join('\n')}\n</urlset>\n`;
 
 export const robots = () =>
   ['User-agent: *', 'Allow: /', ...['/api/', '/admin', '/parent', '/login', '/accept-invitation'].map(p => `Disallow: ${p}`), '', `Sitemap: ${site.url}/sitemap.xml`, ''].join('\n');

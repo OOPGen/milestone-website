@@ -2,10 +2,14 @@ import React from 'react';
 import photos from '../../content/photos.json';
 import { site } from '../../siteConfig.js';
 
-/** A real school photograph with responsive sources. */
+const WIDTHS = [480, 800, 1080, 1600];
+
+/** A real school photograph with responsive sources: `name` is one from
+    photos.json, or one uploaded by staff ({ src, width, height }). */
 export function Photo({ name, alt, sizes = '100vw', priority = false, later = false, className }) {
-  const p = photos[name];
-  const src = w => `/img/${name}-${w}.webp`;
+  const sent = typeof name === 'object';
+  const p = sent ? { ...name, widths: WIDTHS.filter((w, i) => !i || w < name.width) } : photos[name];
+  const src = w => (sent ? `${name.src}?w=${w}&q=75&fit=max&auto=format` : `/img/${name}-${w}.webp`);
   return (
     <img
       className={className}

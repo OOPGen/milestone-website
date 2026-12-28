@@ -18,6 +18,7 @@ compatibility_date = "2026-08-12"
 # restored by the backup above.
 main = "worker/phase1.js"
 
+
 [assets]
 directory = "./dist/"
 binding = "ASSETS"
@@ -34,6 +35,8 @@ html_handling = "drop-trailing-slash"     # /about serves about.html; /about.htm
 # real not-found response.
 run_worker_first = [
   "/api/*",
+  # drawn with content from Sanity (worker/cms/public.js)
+  "/", "/news", "/news/*", "/gallery", "/calendar", "/sitemap.xml", "/shell", "/shell.html",
   "/admin", "/admin.html", "/admin.js", "/admin.css",
   "/parent", "/parent.html", "/parent.js", "/parent.css",
   "/login", "/login.html", "/login.js",
@@ -41,6 +44,20 @@ run_worker_first = [
   "/apiClient.js",
 ]
 
+# Limits password guessing on staff sign-in: per visitor, and overall.
+[[ratelimits]]
+name = "SIGN_IN_LIMIT"
+namespace_id = "4101"
+simple = { limit = 6, period = 60 }
+
+[[ratelimits]]
+name = "SIGN_IN_LIMIT_ALL"
+namespace_id = "4102"
+simple = { limit = 40, period = 60 }
+
+# Content editing (see EDITING.md) needs four secrets, set in Cloudflare under
+# the Worker's Settings > Variables and Secrets, never in this file:
+#   SANITY_PROJECT_ID, SANITY_TOKEN, ADMIN_EMAIL, ADMIN_PASSWORD
 [vars]
 # Non-secret configuration only. Secrets are set with `wrangler secret put`
 # and must never appear in this file — it is committed to the repository.

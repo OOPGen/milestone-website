@@ -1,8 +1,5 @@
-/* News and events.
-
-   Field names follow the `news_posts` and `calendar_events` tables already
-   defined in supabase/migrations, so these arrays can later be replaced by a
-   database query without changing any page.
+/* The stories the website starts with. Once staff save anything on the website,
+   news lives in Sanity and this list is no longer read (see cms.js).
 
    published_at: 'YYYY-MM-DD'. While null, no date is shown. */
 
@@ -49,13 +46,11 @@ export const posts = [
   },
 ];
 
-// { title, summary, start_date: 'YYYY-MM-DD', end_date, category }
-export const events = [];
-
-export const getPosts = () =>
-  [...posts].sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''));
-export const getPost = slug => posts.find(p => p.slug === slug);
-export const getEvents = () => [...events].sort((a, b) => a.start_date.localeCompare(b.start_date));
-
 export const formatDate = iso =>
   new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** For example 4 March 2030, or 4 March to 9 April 2030. */
+export const formatRange = ({ start_date, end_date }) => {
+  if (!end_date) return formatDate(start_date);
+  const sameYear = start_date.slice(0, 4) === end_date.slice(0, 4);
+  return `${sameYear ? formatDate(start_date).slice(0, -5) : formatDate(start_date)} to ${formatDate(end_date)}`;
+};

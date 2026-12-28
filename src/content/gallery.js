@@ -1,6 +1,8 @@
 /* Gallery photographs. `photo` is a name from photos.json (see
    scripts/optimise-photos.py). Captions describe the scene only: never add a
-   child's name or other personal details. */
+   child's name or other personal details.
+   Once staff save anything on the website, the gallery lives in Sanity and
+   this list is no longer read (see cms.js). */
 
 export const categories = [
   ['all', 'All photographs'],

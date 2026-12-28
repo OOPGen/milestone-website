@@ -64,7 +64,7 @@
   /* out: last link first, then the curtain goes back up. MENU_CLOSE in Layout.jsx is the total. */
   .menu[data-closing] { animation: menu-up .46s .24s var(--sweep) both; }
   .menu[data-closing]::backdrop { animation: menu-light .4s .3s ease both; }
-  .menu[data-closing] nav a { animation: menu-link-out .24s ease-in calc((7 - var(--i)) * 24ms) both; }
+  .menu[data-closing] nav a { animation: menu-link-out .24s ease-in calc((8 - var(--i)) * 24ms) both; }
   .menu[data-closing] :is(.menu-motto span, .menu-theme, .menu-foot) { animation: menu-link-out .22s ease-in both; }
   .menu[data-closing] .menu-lines::before { animation: uncross-a .4s var(--ease) both; } .menu[data-closing] .menu-lines::after { animation: uncross-b .4s var(--ease) both; }
 
