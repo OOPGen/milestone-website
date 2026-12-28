@@ -1,0 +1,87 @@
+/* ---- Motion ----
+   Five ways to arrive, each for one kind of content (see motion.js):
+     rise    headings, words and lists: up into place, one after another
+     card    plates: up, and settling to full size
+     focus   the few lines worth pausing on: out of soft focus
+     mask    large photographs: uncovered from one edge
+     settle  galleries and news: eased down to size
+   Only opacity, transforms, clipping and a brief blur are used, so nothing
+   on the page is ever pushed about. */
+:root { --out: cubic-bezier(.16, 1, .3, 1); --sweep: cubic-bezier(.76, 0, .24, 1); --curtain: linear-gradient(160deg, #3b1c5e, #241333 62%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @media not print {
+    [data-rv]:not([data-in]) { opacity: 0; }
+    [data-rv=mask]:not([data-in]) { opacity: 1; clip-path: inset(0 0 100% 0); }
+  }
+  [data-in] { animation: var(--how) var(--for, .85s) var(--out) var(--wait-in, 0ms) both; }
+  [data-in][data-rv=rise] { --how: rise; }
+  [data-in][data-rv=card] { --how: card-in; --for: .95s; }
+  [data-in][data-rv=focus] { --how: focus-in; --for: 1.1s; }
+  [data-in][data-rv=mask] { --how: mask-down; --for: 1.25s; }
+  [data-in][data-rv=settle] { --how: settle; --for: 1.1s; }
+  .prog-photo[data-in] { --how: mask-right; } .prog-row:nth-of-type(even) .prog-photo[data-in], .method-photo img[data-in] { --how: mask-left; }
+  .label[data-in]::before { transform-origin: left; animation: draw-x .9s .25s var(--out) both; }
+
+  @keyframes rise { from { opacity: 0; translate: 0 26px; } }
+  @keyframes card-in { from { opacity: 0; translate: 0 34px; scale: .965; } }
+  @keyframes focus-in { from { opacity: 0; filter: blur(9px); translate: 0 12px; } }
+  @keyframes settle { from { opacity: 0; scale: 1.045; } }
+  @keyframes mask-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  @keyframes mask-right { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes mask-left { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes draw-x { from { scale: 0 1; } }
+
+  /* The top of each page arrives in order. --wait lets the curtain lift first. */
+  .arriving { --wait: .56s; }
+  :is(.about-open, .adm-title, .sl-title, .gal-open, .paper > header, .story, .con-open, .legal) > h1, .aca-open h1 { animation: rise .9s var(--out) var(--wait, 0s) both; }
+  .about-lede, .aca-open p, .adm-title p, .sl-title p, .gal-open > p, .paper > header > p, .story > .meta, .legal h1 + p { animation: rise .9s var(--out) calc(var(--wait, 0s) + .1s) both; }
+  .adm-title .btn, .filters, .con-lines li { animation: rise .9s var(--out) calc(var(--wait, 0s) + .2s) both; }
+  .con-lines li:nth-child(2) { animation-delay: calc(var(--wait, 0s) + .28s); } .con-lines li:nth-child(3) { animation-delay: calc(var(--wait, 0s) + .36s); }
+  .adm-open img, .sl-open img { animation: open-photo 1.5s var(--out) var(--wait, 0s) both; }
+  @keyframes open-photo { from { scale: 1.05; } }
+  .sl-open { overflow: clip; }
+
+  /* Large photographs drift gently inside their frames */
+  @supports (animation-timeline: view()) {
+    .px { view-timeline: --px; } .px img { animation: drift linear both; animation-timeline: --px; }
+    @keyframes drift { from { translate: 0 -4.5%; } to { translate: 0 4.5%; } }
+    /* the double stripe is drawn from step to step as you scroll */
+    .road:not(.road-wide)::before { transform-origin: top; animation: draw linear both; animation-timeline: view(); animation-range: entry 40% cover 60%; }
+    @keyframes draw { from { scale: 1 0; } }
+  }
+
+  /* ---- From page to page: a purple curtain ----
+     The old page dims as it is covered from below; the new one is uncovered in
+     the same upward sweep. The next page loads behind the old one, so the
+     curtain never adds a wait of its own. */
+  @view-transition { navigation: auto; }
+  .leaving :is(main, .footer) { opacity: .6; transition: opacity .3s; }
+  :root:not(.theme-fade)::view-transition { background: var(--curtain); }
+  :root:not(.theme-fade)::view-transition-image-pair(root) { isolation: auto; }
+  :root:not(.theme-fade)::view-transition-old(root) { mix-blend-mode: normal; animation: curtain-over .42s var(--sweep) both; }
+  :root:not(.theme-fade)::view-transition-new(root) { mix-blend-mode: normal; animation: curtain-lift .52s .32s var(--sweep) both; }
+  @keyframes curtain-over { from { clip-path: inset(0); opacity: 1; } to { clip-path: inset(0 0 100% 0); opacity: .35; } }
+  @keyframes curtain-lift { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+  /* the same curtain where the browser cannot join two pages itself */
+  .curtain-out::after, .curtain-in::after { content: ''; position: fixed; inset: 0; z-index: 100; background: var(--curtain); pointer-events: none; }
+  .curtain-out::after { animation: sheet-up .36s var(--sweep) both; }
+  .curtain-in::after { animation: sheet-off .52s .06s var(--sweep) both; }
+  @keyframes sheet-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+  @keyframes sheet-off { from { clip-path: inset(0); } to { clip-path: inset(0 0 100% 0); } }
+
+  /* Changing theme: one quiet cross-fade instead */
+  .theme-fade::view-transition-old(root), .theme-fade::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease; }
+
+  /* ---- Small responses ---- */
+  @media (hover: hover) {
+    .btn:hover { translate: 0 -2px; } .btn:active { translate: 0; }
+    .card:hover { translate: 0 -5px; box-shadow: 0 16px 34px rgb(20 8 34 / .16); }
+    .dock :is(.dock-top, .theme-btn, .dock-wa):hover { translate: 0 -2px; }
+    .dock-top:hover path { animation: nudge-up .5s var(--out); }
+    .theme-btn:hover svg { rotate: 20deg; }
+  }
+  @keyframes nudge-up { 40% { translate: 0 -4px; } }
+  .faqs details[open] p { animation: rise .5s var(--out); }
+}

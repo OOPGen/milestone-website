@@ -100,6 +100,7 @@ const menu = phone.locator('dialog.menu');
 ok('Menu opens', await menu.isVisible());
 ok('Menu shows all pages', await menu.locator('nav a').count() === 8);
 await phone.keyboard.press('Escape');
+await menu.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
 ok('Escape closes the menu', !(await menu.evaluate(d => d.open)));
 await phone.getByRole('button', { name: 'Menu' }).click();
 await menu.getByRole('link', { name: 'Gallery' }).click();
@@ -228,6 +229,72 @@ for (const device of ['light', 'dark']) {
   await p.waitForFunction(() => scrollY === 0);
   ok('The scroll button returns to the top', true);
   await c.close();
+}
+
+/* ---------- motion ---------- */
+{
+  const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+  const p = watch(await c.newPage());
+  const hidden = () => p.evaluate(() => [...document.querySelectorAll('main *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.top < innerHeight * .8 && r.bottom > 0 && (getComputedStyle(e).opacity === '0' || e.matches('[data-rv]:not([data-in])')); }).map(e => e.className || e.tagName));
+  await p.addInitScript(() => { window.shift = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.shift += e.value; })).observe({ type: 'layout-shift', buffered: true }); });
+  await p.goto(B + '/', { waitUntil: 'networkidle' });
+  await p.waitForSelector('[data-rv]', { state: 'attached' });
+  ok('Nothing on the first screen waits for a scroll', !(await hidden()).filter(x => !/hero/.test(x)).length, (await hidden()).join());
+  const stuck = [];
+  for (let y = 0; y < await p.evaluate(() => document.documentElement.scrollHeight); y += 600) {
+    await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(170);
+  }
+  await p.waitForTimeout(1500);
+  stuck.push(...await p.evaluate(() => [...document.querySelectorAll('[data-rv]')].map(e => e.className || e.tagName)));
+  ok('Every reveal finishes and cleans up after itself', !stuck.length, stuck.join());
+  ok('Motion never shifts the layout', await p.evaluate(() => window.shift) < 0.01, await p.evaluate(() => window.shift));
+
+  await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await p.locator('.header-in > .menu-btn').click();
+  const big = p.locator('dialog.menu'); await p.waitForTimeout(1300);
+  ok('The full-screen menu opens on a computer too', await big.isVisible() && (await big.boundingBox()).height === 900);
+  ok('Focus starts on the menu and Tab stays inside it', await big.evaluate(d => document.activeElement === d));
+  await p.keyboard.press('Tab');
+  ok('Tab goes to its first link', await big.evaluate(d => d.contains(document.activeElement) && document.activeElement.matches('a')));
+  ok('Its decoration never makes it scroll', await big.evaluate(d => d.scrollHeight <= d.clientHeight && d.scrollWidth <= d.clientWidth));
+  await big.getByRole('button', { name: 'Close' }).click(); await p.waitForTimeout(150);
+  ok('Closing plays before the menu goes', await big.evaluate(d => d.open && 'closing' in d.dataset));
+  await big.waitFor({ state: 'hidden' });
+  ok('The page is handed back after closing', !(await big.evaluate(d => 'closing' in d.dataset)));
+
+  // through the menu, then back and forward
+  await p.locator('.header-in > .menu-btn').click();
+  await big.getByRole('link', { name: 'Academics' }).click();
+  await p.waitForURL('**/academics'); await p.waitForLoadState('networkidle');
+  ok('The next page knows the curtain is lifting', await p.evaluate(() => document.documentElement.classList.contains('arriving')));
+  await p.goBack(); await p.waitForURL(u => u.pathname === '/'); await p.waitForTimeout(900);
+  const clean = () => p.evaluate(() => !document.querySelector('dialog[open]') && !/leaving|curtain-out/.test(document.documentElement.className) && getComputedStyle(document.querySelector('main')).opacity === '1');
+  ok('Back returns a clean page', await clean());
+  await p.goForward(); await p.waitForURL('**/academics'); await p.waitForTimeout(900);
+  ok('Forward does too', await clean());
+  await p.goto(B + '/about', { waitUntil: 'networkidle' });
+  ok('Opening an address directly has no curtain', await p.evaluate(() => !document.documentElement.classList.contains('arriving')));
+  await c.close();
+
+  const quiet = await browser.newContext({ reducedMotion: 'reduce', serviceWorkers: 'block' });
+  const q = watch(await quiet.newPage());
+  await q.goto(B + '/', { waitUntil: 'networkidle' }); await q.waitForTimeout(500);
+  ok('Reduced motion: nothing is hidden or moving', await q.evaluate(() => !document.querySelector('[data-rv]') && !document.getAnimations().length));
+  await q.getByRole('button', { name: 'Menu' }).click(); await q.getByRole('button', { name: 'Close' }).click();
+  ok('Reduced motion: the menu closes at once', !(await q.locator('dialog.menu').evaluate(d => d.open)));
+  await quiet.close();
+
+  // a browser without page-to-page transitions
+  const old = await browser.newContext({ serviceWorkers: 'block' });
+  await old.addInitScript(() => { delete window.CSSViewTransitionRule; });
+  const o = watch(await old.newPage());
+  await o.goto(B + '/about', { waitUntil: 'networkidle' });
+  await o.locator('.footer').getByRole('link', { name: 'Academics' }).click();
+  await o.waitForTimeout(80); 
+  ok('Older browsers draw the curtain too', await o.evaluate(() => document.documentElement.classList.contains('curtain-out')).catch(() => false));
+  await o.waitForURL('**/academics'); await o.waitForLoadState('networkidle');
+  ok('and it lifts on the next page', await o.evaluate(() => document.documentElement.classList.contains('curtain-in') && !sessionStorage.getItem('curtain')));
+  await old.close();
 }
 
 {

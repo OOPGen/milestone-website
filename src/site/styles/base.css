@@ -27,33 +27,6 @@ main:focus { outline: none; }
 /* Links on purple sections. Their colours are set in tokens.css. */
 :is(.footer, .menu, .dark, .facing-mission, .adm-open, .outside) :is(h1, h2, a:not(.btn)) { color: inherit; }
 
-/* Changing theme: one quiet cross-fade of the whole page */
-.theme-fade { view-transition-name: root; }
-.theme-fade .header { view-transition-name: none; }
-
-/* Motion. Scroll reveals are CSS only: where unsupported, content just shows. */
-@view-transition { navigation: auto; }
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
-  .theme-fade::view-transition-old(root), .theme-fade::view-transition-new(root) { animation-duration: .45s; animation-timing-function: ease; }
-  @keyframes rise { from { opacity: 0; translate: 0 28px; } }
-  @keyframes unveil { from { clip-path: inset(0 0 22% 0); } }
-  @supports (animation-timeline: view()) {
-    :is(.label, .welcome h2, .welcome-body, .welcome blockquote, .pillars-head h2, .pillars li, .prog-head > *, .prog-text, .why-head, .why li, .life-text, .words h2, .words dl > div, .join-head > *, .join ol li, .road li, .news-grid article, .values li, .belief-text > div, .chart li[id], .method-text li, .outfits li, .gal li, .footer-tag) {
-      animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry min(70%, 240px);
-    }
-    /* photographs drift gently inside their frames */
-    .px { view-timeline: --px; } .px img { animation: drift linear both; animation-timeline: --px; }
-    @keyframes drift { from { translate: 0 -4.5%; } to { translate: 0 4.5%; } }
-    .prog-photo, .welcome-photo, .join-photo { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
-    /* the double stripe is drawn from step to step as you scroll */
-    .road:not(.road-wide)::before { transform-origin: top; animation: draw linear both; animation-timeline: view(); animation-range: entry 40% cover 60%; }
-    @keyframes draw { from { scale: 1 0; } }
-    :is(.belief-photo, .method-photo) img {
-      animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 75%;
-    }
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

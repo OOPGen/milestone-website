@@ -3,7 +3,7 @@ import photos from '../../content/photos.json';
 import { site } from '../../siteConfig.js';
 
 /** A real school photograph with responsive sources. */
-export function Photo({ name, alt, sizes = '100vw', priority = false, className }) {
+export function Photo({ name, alt, sizes = '100vw', priority = false, later = false, className }) {
   const p = photos[name];
   const src = w => `/img/${name}-${w}.webp`;
   return (
@@ -12,7 +12,7 @@ export function Photo({ name, alt, sizes = '100vw', priority = false, className 
       src={src(p.widths[Math.min(1, p.widths.length - 1)])}
       srcSet={p.widths.map(w => `${src(w)} ${w}w`).join(', ')}
       sizes={sizes} width={p.width} height={p.height} alt={alt}
-      loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async"
+      loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : later ? 'low' : undefined} decoding="async"
     />
   );
 }

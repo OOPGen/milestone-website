@@ -12,6 +12,13 @@
   if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   d.documentElement.dataset.theme = t;
   if (t === 'dark') d.querySelector('meta[name=theme-color]').content = '#171020';
+  // Coming from another page: let the curtain lift before the first words move.
+  var c = d.documentElement.classList;
+  addEventListener('pagereveal', function (e) {
+    if (!e.viewTransition) return;
+    c.add('arriving'); e.viewTransition.ready.catch(function () {}); e.viewTransition.finished.catch(function () {});
+  }, { once: true });
+  try { if (sessionStorage.getItem('curtain')) { sessionStorage.removeItem('curtain'); c.add('arriving', 'curtain-in'); } } catch (e) {}
 })(document);
 </script>
 <link rel="icon" href="/favicon.png" type="image/png">
@@ -20,6 +27,7 @@
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/src/site/styles/site.css">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/downloads/*"}},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <div id="root"><!--page--></div>

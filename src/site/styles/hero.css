@@ -59,10 +59,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero .line > span { animation: hero-line 1.1s .15s var(--ease) both; animation-delay: calc(.15s + var(--i) * .12s); }
-  .hero-eyebrow, .hero-intro, .hero-cta, .hero-foot { animation: hero-in .9s var(--ease) both; }
-  .hero-intro { animation-delay: .6s; } .hero-cta { animation-delay: .74s; } .hero-foot { animation-delay: .95s; }
-  .hero-stage { animation: hero-settle 2.4s var(--ease) both; transform-origin: 70% 60%; }
+  .hero .line > span { animation: hero-line 1.1s .15s var(--ease) both; animation-delay: calc(var(--wait, 0s) + .15s + var(--i) * .12s); }
+  .hero-eyebrow, .hero-intro, .hero-cta, .hero-foot { animation: hero-in .9s var(--wait, 0s) var(--ease) both; }
+  .hero-intro { animation-delay: calc(var(--wait, 0s) + .6s); } .hero-cta { animation-delay: calc(var(--wait, 0s) + .74s); } .hero-foot { animation-delay: calc(var(--wait, 0s) + .95s); }
+  .hero-stage { animation: hero-settle 2.4s var(--wait, 0s) var(--ease) both; transform-origin: 70% 60%; }
   .hero-light::after { animation: hero-beam 1.6s .5s var(--ease) both; transform-origin: 0 100%; }
   .hero-scroll::after { animation: hero-drop 2.4s 2s ease-in-out infinite; }
   .hero-cta:hover svg { animation: hero-arrow .5s var(--ease); }
