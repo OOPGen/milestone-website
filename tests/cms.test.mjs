@@ -2,11 +2,11 @@
    and a stand-in for Sanity (tests/lib/mock-sanity.mjs).
 
    Run after a build:  npm run build:phase1 && npm run test:cms */
-import { spawn } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
+import { startWorker } from './lib/worker.mjs';
 import { mockSanity } from './lib/mock-sanity.mjs';
 
 const PORT = 4196, B = `http://localhost:${PORT}`, TOKEN = 'mock-token-not-real', EMAIL = 'staff@example.test', PASSWORD = 'correct horse battery';
@@ -15,11 +15,9 @@ const ok = (name, pass, detail = '') => { if (!pass) failed++; console.log(`${pa
 
 const cms = await mockSanity({ port: 4197, token: TOKEN });
 const vars = { SANITY_PROJECT_ID: 'proj', SANITY_TOKEN: TOKEN, ADMIN_EMAIL: EMAIL, ADMIN_PASSWORD: PASSWORD, SANITY_API_BASE: 'http://127.0.0.1:4197', SANITY_IMAGE_BASE: 'http://127.0.0.1:4197' };
-const worker = spawn('npx', ['wrangler', 'dev', '--local', '--port', String(PORT), '--inspector-port', '9331', '--persist-to', mkdtempSync(join(tmpdir(), 'cms-')), ...Object.entries(vars).flatMap(([k, v]) => ['--var', `${k}:${v}`])], { stdio: 'pipe', detached: true });
-let log = ''; worker.stdout.on('data', d => { log += d; }); worker.stderr.on('data', d => { log += d; });
-const stop = () => { try { process.kill(-worker.pid); } catch { /* already gone */ } cms.close(); };
+const worker = await startWorker({ port: PORT, store: mkdtempSync(join(tmpdir(), 'cms-')), vars });
+const stop = () => { worker.stop(); cms.close(); };
 process.on('exit', stop);
-for (let i = 0; i < 80; i++) { if (await fetch(B + '/api/health').then(r => r.ok, () => false)) break; await new Promise(r => setTimeout(r, 400)); }
 
 const call = (action, { body, cookie, origin = B, method = 'POST', type = 'application/json' } = {}) => fetch(`${B}/api/admin/${action}`, {
   method, headers: { ...(origin && { Origin: origin }), ...(cookie && { Cookie: cookie }), ...(method === 'POST' && { 'Content-Type': type }) }, body: method === 'POST' ? (type === 'application/json' ? JSON.stringify(body ?? {}) : body) : undefined });
@@ -33,6 +31,7 @@ try {
   ok('A wrong password is refused', (await call('login', { body: { email: EMAIL, password: 'wrong' } })).status === 401);
   ok('A wrong email gives the same answer', (await (await call('login', { body: { email: 'x@example.test', password: PASSWORD } })).json()).message === 'The email or password is not right.');
   ok('Another website cannot sign in for you', (await call('login', { origin: 'https://evil.example', body: { email: EMAIL, password: PASSWORD } })).status === 403);
+  const began = Date.now();
   const login = await call('login', { body: { email: EMAIL.toUpperCase(), password: PASSWORD } });
   const set = login.headers.get('set-cookie') || '', cookie = set.split(';')[0];
   ok('The right password signs in', login.status === 200);
@@ -181,13 +180,34 @@ try {
   ok('An ended session asks for the password and keeps the words', await p.getByRole('heading', { name: 'Please sign in again' }).waitFor().then(() => true, () => false) && await p.locator('#staff-caption').inputValue() === 'Kept while offline');
   await p.locator('#staff-email').fill(EMAIL); await p.locator('#staff-password').fill(PASSWORD); await p.getByRole('button', { name: 'Sign in', exact: true }).click(); await p.locator('.staff-sheet').first().waitFor({ state: 'detached' });
   ok('After signing in, the save goes through', [...cms.docs.values()].some(d => d.caption === 'Kept while offline'));
-  await p.getByRole('button', { name: 'Sign out' }).click(); await p.locator('.staff-bar').waitFor({ state: 'detached' }); await p.waitForLoadState('networkidle');
+
+  /* ---------- changing the password ---------- */
+  await p.waitForTimeout(Math.max(0, 61000 - (Date.now() - began))); // sign-ins are counted per minute
+  const NEW = 'four plain garden words';
+  ok('Signed out: the password cannot be changed', (await call('password', { body: { current: PASSWORD, next: NEW } })).status === 401);
+  const before = (await ctx.cookies()).find(c => c.name === '__Host-staff').value;
+  await p.getByRole('button', { name: 'Account' }).click(); await p.getByRole('button', { name: 'Change password' }).click();
+  const sheet = p.locator('.staff-sheet'), change = sheet.getByRole('button', { name: 'Change password' });
+  await p.locator('#staff-current').fill('not the password'); await p.locator('#staff-next').fill('short'); await p.locator('#staff-again').fill('other'); await change.click();
+  ok('Short and mismatched passwords are explained', await sheet.getByText('at least 12 characters').count() > 0 && await sheet.getByText('not the same as the new password').isVisible());
+  await p.locator('#staff-next').fill(NEW); await p.locator('#staff-again').fill(NEW); await change.click();
+  ok('The present password is needed', await sheet.getByText('This is not the password you use now.').waitFor().then(() => true, () => false));
+  await p.locator('#staff-current').fill(PASSWORD); await change.click();
+  ok('The password can be changed', await note('Password changed.'));
+  await p.reload({ waitUntil: 'networkidle' });
+  ok('Whoever changed it stays signed in', await p.locator('.staff-bar').isVisible());
+  ok('Everybody else is signed out', (await call('content', { method: 'GET', cookie: `__Host-staff=${before}` })).status === 401);
+  ok('The old password no longer works', (await call('login', { body: { email: EMAIL, password: PASSWORD } })).status === 401);
+  ok('The new password works', (await call('login', { body: { email: EMAIL, password: NEW } })).status === 200);
+  ok('The password never reaches Sanity', !JSON.stringify([...cms.docs.values()]).includes(NEW));
+
+  await p.getByRole('button', { name: 'Account' }).click(); await p.getByRole('button', { name: 'Sign out' }).click(); await p.locator('.staff-bar').waitFor({ state: 'detached' }); await p.waitForLoadState('networkidle');
   ok('Signing out removes the tools', !(await p.locator('.staff-bar, .staff-tools, .staff-add').count()) && await p.getByRole('button', { name: 'Staff sign in' }).isVisible());
   let tries = 0; while (tries < 12 && (await call('login', { body: { email: EMAIL, password: 'guess' + tries } })).status !== 429) tries++;
   ok('Guessing passwords is slowed down', tries < 12, tries);
   ok('No page errors', !errors.length, errors.slice(0, 3).join(' | '));
   await browser.close();
-} catch (err) { failed++; console.log('  ✗ FAIL stopped early:', err.message.slice(0, 700)); console.log(log.slice(-900)); }
+} catch (err) { failed++; console.log('  ✗ FAIL stopped early:', err.message.slice(0, 700)); console.log(worker.log.slice(-900)); }
 stop();
 console.log(failed ? `\n${failed} FAILED` : '\nAll passed');
 process.exit(failed ? 1 : 0);

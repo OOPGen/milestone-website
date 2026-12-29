@@ -55,6 +55,15 @@ name = "SIGN_IN_LIMIT_ALL"
 namespace_id = "4102"
 simple = { limit = 40, period = 60 }
 
+# Keeps the password staff choose on the website (worker/cms/password.js).
+[[durable_objects.bindings]]
+name = "STAFF"
+class_name = "StaffAccount"
+
+[[migrations]]
+tag = "staff-1"
+new_sqlite_classes = ["StaffAccount"]
+
 # Content editing (see EDITING.md) needs four secrets, set in Cloudflare under
 # the Worker's Settings > Variables and Secrets, never in this file:
 #   SANITY_PROJECT_ID, SANITY_TOKEN, ADMIN_EMAIL, ADMIN_PASSWORD

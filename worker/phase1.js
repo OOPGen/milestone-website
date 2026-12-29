@@ -46,6 +46,8 @@ const EMAIL_RE = /^[^\s@,;:<>()[\]\\]+@[^\s@.,;:<>()[\]\\]+(\.[^\s@.,;:<>()[\]\\
 import { admin } from './cms/admin.js';
 import { isContentPage, page } from './cms/public.js';
 
+export { StaffAccount } from './cms/password.js';
+
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
     status,

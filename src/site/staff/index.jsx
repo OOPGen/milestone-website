@@ -6,6 +6,7 @@ import { assemble } from '../../content/cms.js';
 import { formatRange } from '../../content/news.js';
 import { get, post } from './api.js';
 import Editor from './Editor.jsx';
+import Password from './Password.jsx';
 import Sheet from './Sheet.jsx';
 import './staff.css';
 
@@ -64,6 +65,17 @@ function Review({ changes, publish, discard, edit, close, busy, problem }) {
   );
 }
 
+/** A button in the bar that opens a few choices above it. */
+function Menu({ name, label, quiet, open, setOpen, items }) {
+  const on = open === name;
+  return (
+    <div className="staff-menu" onBlur={e => !e.currentTarget.contains(e.relatedTarget) && on && setOpen('')} onKeyDown={e => e.key === 'Escape' && setOpen('')}>
+      <button type="button" className={`staff-btn ${quiet ? 'is-quiet' : ''}`} aria-expanded={on} onClick={() => setOpen(on ? '' : name)}>{label}</button>
+      {on && <div className="staff-pop">{items.map(([text, go]) => <button type="button" key={text} onClick={() => { setOpen(''); go(); }}>{text}</button>)}</div>}
+    </div>
+  );
+}
+
 export default function Staff({ asked, setContent, setTools, setSignedIn }) {
   const [email, setEmail] = useState(null);
   const [ready, setReady] = useState(true);
@@ -74,7 +86,7 @@ export default function Staff({ asked, setContent, setTools, setSignedIn }) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
   const [note, setNote] = useState({ text: '' });
-  const [adding, setAdding] = useState(false);
+  const [menu, setMenu] = useState(''); // 'add' | 'account'
   const waiting = useRef(null);
   const say = (text, kind = 'done') => setNote({ text, kind, at: Date.now() });
 
@@ -181,12 +193,9 @@ export default function Staff({ asked, setContent, setTools, setSignedIn }) {
           </div>
           <p className={`staff-note is-${note.kind}`} role="status">{note.text || (editing ? 'You can see unpublished changes.' : 'This is what visitors see.')}</p>
           <div className="staff-bar-end">
-            <div className="staff-menu" onBlur={e => !e.currentTarget.contains(e.relatedTarget) && setAdding(false)} onKeyDown={e => e.key === 'Escape' && setAdding(false)}>
-              <button type="button" className="staff-btn" aria-expanded={adding} onClick={() => setAdding(a => !a)}>Add</button>
-              {adding && <div className="staff-pop">{[['schoolEvent', 'A date in the calendar'], ['post', 'A story or announcement'], ['galleryPhoto', 'A gallery photograph']].map(([t, l]) => <button type="button" key={t} onClick={() => { setAdding(false); setSheet({ name: 'edit', type: t }); }}>{l}</button>)}</div>}
-            </div>
+            <Menu name="add" label="Add" open={menu} setOpen={setMenu} items={[['schoolEvent', 'A date in the calendar'], ['post', 'A story or announcement'], ['galleryPhoto', 'A gallery photograph']].map(([type, label]) => [label, () => setSheet({ name: 'edit', type })])} />
             <button type="button" className="staff-btn is-main" onClick={() => { setProblem(''); setSheet({ name: 'review' }); }}>{changes.length ? `Publish (${changes.length})` : 'Published'}</button>
-            <button type="button" className="staff-btn is-quiet" onClick={signOut}>Sign out</button>
+            <Menu name="account" label="Account" quiet open={menu} setOpen={setMenu} items={[['Change password', () => setSheet({ name: 'password' })], ['Sign out', signOut]]} />
           </div>
         </aside>
       )}
@@ -194,6 +203,7 @@ export default function Staff({ asked, setContent, setTools, setSignedIn }) {
         <Editor key={sheet.id || sheet.type} type={sheet.type} item={item} imageBase={store.imageBase} choices={choices}
           save={(fields, then) => save(sheet.type, sheet.id, fields, then)} close={() => setSheet(null)} remove={() => { setProblem(''); setSheet({ ...sheet, name: 'delete' }); }} />
       )}
+      {sheet?.name === 'password' && <Password email={email} send={guarded} close={() => setSheet(null)} done={() => { setSheet(null); say('Password changed. Anybody else who was signed in has been signed out.'); }} />}
       {sheet?.name === 'review' && <Review changes={changes} busy={busy} problem={problem} close={() => setSheet(null)} edit={(type, id) => setSheet({ name: 'edit', type, id })}
         discard={undo} publish={async list => { if (await publishAll(list)) setSheet(null); }} />}
       {sheet?.name === 'delete' && item && (

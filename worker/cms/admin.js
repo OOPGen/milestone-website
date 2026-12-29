@@ -1,7 +1,8 @@
 /* /api/admin/*: what staff can do. Every route except signing in needs a valid
    session, and every change must come from this website's own pages. */
-import { SETUP_ID, TYPES, assemble, check, pair, plainId, seeds, slugify } from '../../src/content/cms.js';
+import { MIN_PASSWORD, SETUP_ID, TYPES, assemble, check, pair, plainId, seeds, slugify } from '../../src/content/cms.js';
 import { change, everything, imageBase, SanityError, storeImage } from './sanity.js';
+import { account } from './password.js';
 import { endCookie, newCookie, passwordIsRight, ready, whoIs } from './session.js';
 import { forget } from './public.js';
 
@@ -146,6 +147,17 @@ async function upload(request, env) {
   return json({ ok: true, photo, imageBase: imageBase(env) });
 }
 
+/** Asks for the present password again, so an unattended screen is not enough. */
+async function changePassword(request, env, who, { current, next }) {
+  if (typeof current !== 'string' || typeof next !== 'string') return no(400, 'bad_request', 'Not understood.');
+  if (next.length < MIN_PASSWORD || next.length > 200) return no(400, 'validation', 'Please check the marked fields.', { fields: { next: `Please use between ${MIN_PASSWORD} and 200 characters.` } });
+  if (next === current) return no(400, 'validation', 'Please check the marked fields.', { fields: { next: 'Please choose a different password from the one you use now.' } });
+  if (await tooMany(env, request)) return no(429, 'wait', 'Too many tries. Please wait a minute, then try again.');
+  if (!(await passwordIsRight(env, who.email, current))) return no(400, 'validation', 'The password was not changed.', { fields: { current: 'This is not the password you use now.' } });
+  await account(env).choose(next);
+  return json({ ok: true }, 200, { 'Set-Cookie': await newCookie(env) });
+}
+
 async function tooMany(env, request) {
   const ip = request.headers.get('CF-Connecting-IP') || 'local';
   for (const [limit, key] of [[env.SIGN_IN_LIMIT, ip], [env.SIGN_IN_LIMIT_ALL, 'all']]) {
@@ -184,7 +196,9 @@ export async function admin(request, env, path) {
     }
     if (action === 'logout') return json({ ok: true }, 200, { 'Set-Cookie': endCookie });
 
-    if (!(await whoIs(request, env))) return no(401, 'signed_out', 'Please sign in again.');
+    const who = await whoIs(request, env);
+    if (!who) return no(401, 'signed_out', 'Please sign in again.');
+    if (action === 'password') return await changePassword(request, env, who, data);
     if (data.id !== undefined && data.id !== null && (typeof data.id !== 'string' || !ID.test(data.id))) return no(400, 'bad_request', 'Not understood.');
 
     if (action === 'content' && request.method === 'GET') return await reply(env);
@@ -197,6 +211,7 @@ export async function admin(request, env, path) {
     console.error('cms:', err instanceof Error ? err.message : err);
     if (err instanceof SanityError && err.status === 409) return stale();
     if (err instanceof SanityError && [401, 403].includes(err.status)) return no(502, 'storage', 'Sanity did not accept the website’s key. Nothing was saved. Please ask whoever set up the website to check it.');
+    if (['login', 'password'].includes(action)) return no(502, 'storage', 'The password could not be checked just now. Please try again.');
     return no(502, 'storage', 'The content store could not be reached. Nothing was saved. Please try again.');
   }
 }

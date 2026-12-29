@@ -14,7 +14,9 @@ separate admin site.
    - **Publish**: visitors see it, normally within a minute.
 4. **As a visitor** in the bar shows the page as everybody else sees it.
 5. **Publish (3)** lists everything that is waiting. Each change can be undone.
-6. Sign out when you finish on a shared computer. You are signed out after 8 hours.
+6. **Account > Change password** in the bar sets a new password. Everybody else is
+   signed out and needs the new one.
+7. Sign out when you finish on a shared computer. You are signed out after 8 hours.
 
 Please never write a child's name in a caption, description or story without
 permission.
@@ -44,12 +46,17 @@ website works as usual and staff sign-in says it is not switched on.
 The first save copies the stories and photographs already on the site into Sanity,
 so those can be edited too.
 
-**To sign everybody out**, or when somebody leaves: change `ADMIN_PASSWORD`.
+**When somebody leaves**: change the password on the website.
+
+**If the password is forgotten**: set a new `ADMIN_PASSWORD` in Cloudflare and choose
+Deploy. It replaces the one chosen on the website and signs everybody out. Use one
+you have not used here before: putting back the same value changes nothing.
 
 ## For developers
 
 - `src/content/cms.js`: what can be edited, and the checks. Used by both sides.
-- `worker/cms/`: sign-in (`session.js`), staff actions (`admin.js`), Sanity
+- `worker/cms/`: sign-in (`session.js`), the chosen password (`password.js`, a hash in
+  a Durable Object), staff actions (`admin.js`), Sanity
   (`sanity.js`), and drawing pages with published content (`public.js`).
 - `src/site/staff/`: the editing tools. Visitors never download them.
 - There is one shared staff account; changes are not recorded per person.

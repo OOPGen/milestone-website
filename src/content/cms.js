@@ -13,6 +13,7 @@ export const KINDS = { term: 'Term dates', exam: 'Examinations', holiday: 'Holid
 export const CATEGORIES = ['Announcement', 'Notice', 'School news', 'School life'];
 export const TAGS = { uniform: 'In uniform', outdoors: 'Outdoors', team: 'Our team' };
 export const TYPES = ['post', 'schoolEvent', 'galleryPhoto'];
+export const MIN_PASSWORD = 12;
 export const SETUP_ID = 'websiteSetup';
 
 /* ---- What the site starts with, until staff save something ---- */

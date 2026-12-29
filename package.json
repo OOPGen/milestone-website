@@ -23,7 +23,8 @@
     "build:admin-portal": "node scripts/build-admin-portal.mjs",
     "deploy:admin-portal": "npm run build:admin-portal && wrangler deploy --config wrangler.admin.toml",
     "test:site": "node tests/site.test.mjs",
-    "test:cms": "node tests/cms.test.mjs"
+    "test:cms": "node tests/cms.test.mjs",
+    "test:password": "node tests/password.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",

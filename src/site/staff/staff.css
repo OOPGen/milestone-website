@@ -36,14 +36,14 @@
   .has-staff body { padding-bottom: 138px; } .has-staff { --bar: 138px; }
   .staff-bar { flex-wrap: wrap; gap: 8px 10px; min-height: 0; padding-inline: 12px; } .staff-note { order: -1; flex: 1 0 100%; min-height: 1.35em; } .staff-bar-end { flex: 1; justify-content: flex-end; gap: 6px; } .staff-bar :is(.staff-btn, .staff-seg button) { padding-inline: 10px; font-size: .93rem; white-space: nowrap; }
 }
-@media (max-width: 459px) { .has-staff body { padding-bottom: 190px; } .has-staff { --bar: 190px; } .staff-seg { flex: 1 0 100%; } .staff-seg button { flex: 1; } .staff-bar-end > * { flex: 1; } .staff-bar-end .staff-btn { width: 100%; } .staff-pop { right: auto; left: 0; } }
+@media (max-width: 459px) { .has-staff body { padding-bottom: 190px; } .has-staff { --bar: 190px; } .staff-seg { flex: 1 0 100%; } .staff-seg button { flex: 1; } .staff-bar-end > * { flex: 1; } .staff-bar-end .staff-btn { width: 100%; } .staff-menu:first-child .staff-pop { right: auto; left: 0; } }
 @media (max-width: 819px) { .has-staff .dock { display: none; } }
 @media (max-width: 899px) { body:has(dialog[open]) .staff-bar { visibility: hidden; } }
 
 /* Panels */
 .staff-sheet { width: min(620px, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--bg); color: var(--text); overflow: hidden; }
 .staff-sheet[open] { display: flex; flex-direction: column; } .staff-sheet::backdrop { background: rgb(23 10 38 / .66); }
-.staff-sheet.is-small { width: min(460px, calc(100% - 32px)); height: auto; max-height: calc(100dvh - 32px); margin: auto; border-radius: 3px; }
+.staff-sheet.is-small { width: min(460px, calc(100% - 32px)); height: fit-content; max-height: calc(100dvh - 32px); margin: auto; border-radius: 3px; }
 .staff-sheet form { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .staff-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px 18px 28px; background: linear-gradient(var(--deep) 0 3px, var(--gold) 3px 4px, var(--deep) 4px 7px, var(--gold) 7px 8px, var(--deep) 8px) 0 100% / 100% 11px no-repeat var(--deep); color: #f5f0fa; } .staff-head h2 { font-size: 1.7rem; color: inherit; }
 .staff-close { position: relative; flex: none; width: 46px; height: 46px; border: 0; background: none; color: inherit; } .staff-close span::before, .staff-close span::after { content: ''; position: absolute; left: 13px; top: 22px; width: 20px; height: 2px; background: currentcolor; rotate: 45deg; } .staff-close span::after { rotate: -45deg; } .staff-close:focus-visible { outline-color: #fff; outline-offset: -3px; }
